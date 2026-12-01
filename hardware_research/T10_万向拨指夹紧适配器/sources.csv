@@ -1,0 +1,4 @@
+source_id,url,title,source_type,accessed_utc,evidence_or_limit,classification
+S6,https://help.nuki.io/hc/en-001/articles/33845417966097-Resolve-the-Smart-Lock-s-motor-blocked-error,Nuki motor blocked support,Manufacturer support,2026-10-16,Explains motor-blocked causes incl. stiff door/obstacle; recommends checking battery and manual smoothness/recalibration.,原文事实
+S8,https://support.august.com/how-to-fix-a-jammed-lock-HyUsZJsqw,August jammed lock support,Manufacturer support,2026-10-16,"Adapter match, free turning off-door, recalibration and motor reset procedure.",原文事实
+S10,https://www.manualslib.com/manual/3355424/Yale-Assure-Lock-2.html,Yale Assure Lock 2 manual mirror,Manual mirror,2026-10-16,Manual troubleshooting references jammed/deadbolt and low-battery indicators; exact model and region-specific page to verify.,二手待核

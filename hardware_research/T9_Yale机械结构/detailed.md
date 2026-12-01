@@ -1,0 +1,33 @@
+# Yale retrofit mechanical behavior — detailed evidence
+
+**研究边界：** 桌面调研与仿真；没有采购、制造、固件烧录或真实硬件测试。文中 F=来源可直接支持的原文事实；I=工程推断/方案；M=缺失。每一项结论通过 [Sx] 指向 `sources.csv` 的具体 URL。
+
+## Evidence
+Yale Assure Lock 2 manual mirror is a user-facing source for installation and troubleshooting, including jam/low-battery guidance [S10]. It does not provide a dimensional transmission section, lock-cylinder torque curve, clutch internals or key torque in the material examined. August and Nuki support instructions are useful retrofit analogues: free movement/manual stiffness and adapter alignment matter [S6,S8], but must not be attributed to Yale.
+Mechanical path for a retrofit is conceptually key/tailpiece → interior coupling/adapter → actuator, while retaining exterior key access is a product requirement, not proof that every Yale model allows simultaneous key and interior drive. Confirm exact cylinder/deadbolt type and whether clutch/dual-clutch is present before designing a universal coupling.
+
+## 设计师比较
+
+| Question | Evidence | Finding |
+|---|---|---|
+| Mechanical jam diagnosis | Yale manual mirror [S10] | User-level troubleshooting exists; no torque values extracted |
+| Tailpiece adaptation | August support analogue [S8] | Adapter match is important in another product; not Yale-specific proof |
+| Key direct path / clutch | Not found for exact Yale model | TBD; keep access requirement and verify cylinder compatibility |
+| Motor position/gear ratio | Not found | No quantitative data |
+| Lock-turn load | Not found | Must measure on exact lockset with appropriate fixture |
+
+## 缺失项
+
+- Exact Yale model, lock family, cylinder/tailpiece dimensions and key/bypass behavior unspecified.
+- No primary mechanical section drawing, clutch construction, torque or backlash measurements.
+- Tutorials.probots.co.in specific URL/error not available/retested; no failure asserted.
+
+## 建议后续步骤
+
+1. Identify exact Yale model and compatible lock/cylinder; collect manual, parts drawing and installation constraints.
+2. Measure free-running torque/angle and deadbolt travel on door-open and door-loaded states using a torque transducer.
+3. Check manual-key operation and clutch disengagement safely; do not extrapolate one cylinder to the Yale family.
+
+## 复现/检查
+
+目录 `code/` 内提供范围受限的 Python smoke test，检查任务的计算/分类约束；它不替代硬件验证。运行：`python3 -m unittest discover -s code -p 'test_*.py'`。

@@ -1,0 +1,4 @@
+source_id,url,title,source_type,accessed_utc,evidence_or_limit,classification
+S14,https://www.ti.com/lit/ds/symlink/drv8213.pdf,TI DRV8213 datasheet,Manufacturer datasheet,2026-10-16,1.65–11 V; integrated current sense/regulation; 4 A peak headline; DSG 2x2 mm without stall detection; RTE 3x3 mm with stall detection. Peak is not continuous rating.,原文事实
+S15,https://www.ti.com/lit/ug/slvuco1a/slvuco1a.pdf,TI DRV821x/DRV823x EVM guide,Manufacturer guide,2026-10-16,Explicitly states DRV8213 4 A peak for 4.2 µs; DRV8214 4 A peak or 2 A RMS continuous. Do not transfer latter rating to DRV8213.,原文事实
+S17,https://www.renesas.com/en/document/apn/raa227063-application-overview,Renesas RAA227063 application overview,Manufacturer application note,2026-10-16,Current sensing/overcurrent features in a multi-phase motor-control context; not a drop-in low-voltage single brushed motor design.,原文事实/适用性推断
