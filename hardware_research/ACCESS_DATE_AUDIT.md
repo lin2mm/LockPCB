@@ -84,7 +84,7 @@ Source row details:
 | T15 | S2 | Renesas smart-lock motor driver application note | https://www.renesas.com/en/document/apn/cm-298-smart-lock-motor-driver-battery-discharge-compensation | 2026-10-16 | 访问日期未核 |
 | T16 | S1 | T14 validation gates | ../T14_待验证项/README.md | 2026-10-16 | 访问日期未核 |
 | T16 | S2 | T15 oscilloscope plan | ../T15_示波器验证方案/README.md | 2026-10-16 | 访问日期未核 |
-| T16 | S3 | T7 candidate-driver evidence | ../T7_驱动方案比较/detailed.md | 2026-10-16 | 访问日期未核 |
+| T16 | S3 | T7 candidate-driver evidence | ../T7_软启动与限流方案/detailed.md | 2026-10-16 | 访问日期未核 |
 | T16 | S4 | T11 cell-variant evidence | ../T11_18500_18650共板电源/detailed.md | 2026-10-16 | 访问日期未核 |
 | T17 | S1 | FCC ID exhibit index 2AKXB-W3500000 | https://fccid.io/2AKXB-W3500000/Internal-Photos/Internal-photo-7077761 | 2026-12-03 | 访问日期未核 |
 | T17 | S2 | FCC-hosted internal photo PDF/text view 7077761 | https://fccid.io/ViewExhibitReport.cfm?id=7077761 | 2026-12-03 | 访问日期未核 |
@@ -195,3 +195,19 @@ Failed-link row details:
 | T9 | https://tutorials.probots.co.in/diy-smart-lock-yale-philips-teardown/ | multi-step retry log | 2026-12-03 | 访问日期未核 |
 
 Rows whose values did not match these two dates were not changed. Each task CSV retains source/evidence/retry details; this audit changes only the confidence assigned to timestamps, not the events or evidence.
+
+
+## Continuation entries (this pass; not included in historical 149-row snapshot above)
+
+|Task|ID|New evidence / failed attempt|URL or path|Recorded access/attempt date|Clock provenance and caveat|
+|---|---|---|---|---|---|
+|T1|S15|FCC internal rendered pages visually reviewed 7/7|https://apps.fcc.gov/eas/GetApplicationAttachment.html?id=7077761|访问日期未核|Sandbox UTC sample 2026-12-03T09:37:56Z; exact render time unavailable; Arena session date 2026-10-16 conflicts. See source row.|
+|T1|failed-link (new row)|Correct ReverseToBuild URL direct fetch failed|https://reversetobuild.com/teardown/switchbot-lock-pro-teardown-fcc-analysis/|访问日期未核|Earlier handoff records sandbox `date -u` sample 2026-12-03T09:35:48Z after result; current continuation sampled 09:37:56Z. Exact invocation time unavailable; do not treat sample as server timestamp.|
+|T17|S7|SwitchBot official battery table|https://support.switch-bot.com/hc/en-us/articles/9744936851863-What-Batteries-Should-I-Use-With-My-SwitchBot-Devices|访问日期未核|fetch_page succeeded this pass; sandbox clock sampled 2026-12-03T09:37:56Z; exact request timestamp unavailable; Arena/system date conflict.|
+|T17|S8|August official FAQ|https://support.august.com/august-wi-fi-smart-lock-faq-rk6RzQ5YI|访问日期未核|fetch_page succeeded this pass; clock provenance as above.|
+|T17|S9|Yale Approach official page|https://shopyalehome.com/pages/yale-approach-lock-with-wi-fi|访问日期未核|fetch_page succeeded this pass; clock provenance as above.|
+|T17|S10|Yale Approach product detail|https://shopyalehome.com/products/yale-approach-lock-with-wi-fi-and-keypad|访问日期未核|fetch_page succeeded this pass; clock provenance as above.|
+|T17|S11–S12|Nuki Pro/Ultra official pages|https://nuki.io/en/products/smart-lock-pro-5th-gen ; https://nuki.io/en/products/smart-lock-ultra|访问日期未核|fetch_page succeeded this pass; clock provenance as above.|
+|T17|S13|Aqara U200 EU official page|https://eu.aqara.com/en-eu/products/aqara-smart-lock-u200|访问日期未核|fetch_page succeeded this pass; clock provenance as above.|
+
+The NCR18500A specification PDF was re-fetched via its existing T11 S26 source; its existing historical date remains `访问日期未核` and its data extraction is supplemental, not a newly invented source ID. All prior 2026-10-16/2026-12-03 values remain preserved in their original audit fields.

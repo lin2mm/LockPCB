@@ -59,3 +59,17 @@ A common PCB concept should isolate common electronics from variant-specific cel
 | Bulk capacitance | 220µF user scenario | Constant 2 A, permitted droop 0.5 V, ideal C only | `t=CΔV/I=55µs`; excludes ESR/ESL/tolerance and is too short to bridge a millisecond-scale motor event | Conditional calculation; not device measurement |
 
 `code/cell_power_sensitivity.py` evaluates sag, I²R and cutoff margin from explicit OCV/R/cutoff values and ideal capacitor hold-up; `test_cell_power_sensitivity.py` checks the equations and given cases. No source here proves the selected 18500 cell, current limit, protector threshold, or 18650 family envelope. Exact lot/MFR data, protector MPN/trip delay, current waveform and cold/low-SOC resistance remain open.
+
+
+## NCR18500A规格镜像补录（不能映射到竞品）
+
+抓取的规格PDF [NCR18500A 2040mAh cell specification](https://overlander.co.uk/wp-content/uploads/2025/04/2040mAh_Li-Ion_Cell_Specification.pdf) 标题称2040mAh、标称3.7V；文本表列最低容量1940mAh（0.388A放电至2.5V，23±5°C）；最大放电电流栏写3.88A，但没有足够信息确认连续时间/脉冲条件，不能当作项目连续额定。规格描述初始容量试验和300次循环后1.94A放电至2.5V，最低时长分别≥54min、≥38min；这些是规格试验判据，不是LockPCB负载实测。尺寸标称直径18.5mm、长度49.5mm，重量最大34.5g；初始阻抗文本原样写“≥100mΩ（1kHz、50% SOC）”，不自行修正这个可能异常的比较符号。该PDF是镜像，制造商原版、批次、保护板仍待核验。
+
+|指标|最小|最大|典型/标称|条件|故障关联|可靠度/URL|
+|---|---:|---:|---:|---|---|---|
+|容量|1940mAh|未列|标题2040mAh|0.388A放电至2.5V；环境23±5°C|无项目堵转配对数据|规格镜像，中，[PDF](https://overlander.co.uk/wp-content/uploads/2025/04/2040mAh_Li-Ion_Cell_Specification.pdf)|
+|放电电流|未列|3.88A规格栏|未列|最大值时长/温度/连续定义不明|不能据此判断能否避免堵转压降|规格镜像，中，同上|
+|循环容量判据|300次后≥38min|—|初始≥54min|1.94A恒流放电至2.5V；循环/温度按文件方法|没有与锁具故障关联|规格镜像，中，同上|
+|外形/质量|—|34.5g最大|18.5mm直径×49.5mm长度|文件尺寸/重量声明|只用于候选包络核对，不证明共板或装配适配|规格镜像，中，同上|
+
+同一指标在LockPCB实际负载条件下的最小/最大/典型电流、端电压与故障关系均为0组；18500共板、装配fit、保护动作与热性能均待验证。

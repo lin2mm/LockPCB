@@ -34,4 +34,4 @@
 详细证据：[`detailed.md`](detailed.md)；来源：[`sources.csv`](sources.csv)；失败链接：[`failed_links.csv`](failed_links.csv)。图为信息图/示意，不代表实物测量。
 
 
-T17已新增涵盖用户点名品牌/型号的总采集矩阵（21项，尚未完成拆解），见 [`../T17_竞品采集与拆解矩阵/competitor_matrix.csv`](../T17_竞品采集与拆解矩阵/competitor_matrix.csv)。矩阵中“未找到”表示尚未采集，不表示产品没有该部件。
+T17已新增涵盖用户点名品牌/型号的总采集矩阵（22项，尚未完成拆解），见 [`../T17_竞品采集与拆解矩阵/competitor_matrix.csv`](../T17_竞品采集与拆解矩阵/competitor_matrix.csv)。矩阵中“未找到”表示尚未采集，不表示产品没有该部件。
