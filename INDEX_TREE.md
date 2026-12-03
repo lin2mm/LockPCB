@@ -33,7 +33,7 @@ LockPCB workspace
 ├── ci/                                  # Structure/intent checks and local CI runner
 ├── .github/workflows/                   # GitHub Actions CI workflow
 └── hardware_research/
-    ├── INDEX_TREE.md                    # T1–T16 task index (main research index)
+    ├── INDEX_TREE.md                    # T1–T17 task index (main research index)
     ├── T1_SwitchBot_Lock_Pro/           # FCC/manual/teardown evidence limits
     ├── T2_卡住与低电量判别/               # User-visible jam/low-battery diagnostics
     ├── T3_竞品拆解与FCC/                  # Competitor/FCC evidence catalog
@@ -45,7 +45,12 @@ LockPCB workspace
     ├── T9_Yale机械结构/                  # Yale mechanical evidence gaps
     ├── T10_万向拨指夹紧适配器/           # Adapter concept; no dimensions/fit claim
     ├── T11_18500_18650共板电源/           # Shared power target; cells/fit unresolved
-    └── T12_Sciener_OnMicro_reference/    # Sciener Drive manual, official catalog, OnMicro SoC references
+    ├── T12_Sciener_OnMicro_reference/    # Sciener Drive manual/OCR, official catalog transcript, OnMicro SoC refs
+    ├── T13_分域稳压/                    # Regulator comparison and annual energy scenario model
+    ├── T14_待验证项/                    # P0/P1/P2 validation gates
+    ├── T15_示波器验证方案/              # Scope measurement plan (no traces yet)
+    ├── T16_工程建议/                    # Evidence-gated engineering actions
+    └── T17_竞品采集与拆解矩阵/          # 21-item competitor matrix; no physical tear-downs
 ```
 
 ## Indexes and public-facing tree links
@@ -57,4 +62,4 @@ LockPCB workspace
 
 ## Status caveat
 
-At the latest workspace reconciliation, the current branch fast-forwarded to remote `0a2f890`; subsequent local research/index edits are uncommitted. No force push is permitted. Commit/push status is recorded in the cross-model handoff.
+At the latest workspace reconciliation, the current branch fast-forwarded to remote `bc6016b`; this turn adds local edits; no force push is permitted. Commit/push status is recorded in the cross-model handoff.

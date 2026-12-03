@@ -20,7 +20,7 @@ Mechanical path for a retrofit is conceptually key/tailpiece → interior coupli
 
 - Exact Yale model, lock family, cylinder/tailpiece dimensions and key/bypass behavior unspecified.
 - No primary mechanical section drawing, clutch construction, torque or backlash measurements.
-- Tutorials.probots.co.in specific URL/error not available/retested; no failure asserted.
+- 按 `site:tutorials.probots.co.in` 搜索 Yale/Philips teardown 后只返回无关教程；准确文章 URL 未提供，因此没有重现页面抓取失败，也未读取其拆解内容（见 failed_links.csv）。
 
 ## 下一步
 

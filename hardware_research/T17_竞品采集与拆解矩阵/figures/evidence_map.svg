@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="900" height="420" fill="#f7f8fa"/>
+<text x="38" y="48" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1d2939">T17 competitor evidence status — desk audit only</text>
+<text x="38" y="78" font-family="sans-serif" font-size="14" fill="#475467">Scope ledger; not a teardown result or product reliability claim.</text>
+<g font-family="sans-serif" font-size="16" fill="#344054">
+<text x="44" y="145">Models/series registered</text><text x="44" y="220">FCC text-index pages reviewed</text><text x="44" y="295">Physical competitors disassembled</text><text x="44" y="370">Comparable measured datasets</text>
+</g>
+<g fill="#d0d5dd"><rect x="330" y="118" width="480" height="42" rx="8"/><rect x="330" y="193" width="480" height="42" rx="8"/><rect x="330" y="268" width="480" height="42" rx="8"/><rect x="330" y="343" width="480" height="42" rx="8"/></g>
+<g fill="#1570ef"><rect x="330" y="118" width="403" height="42" rx="8"/><rect x="330" y="193" width="96" height="42" rx="8"/></g>
+<g font-family="sans-serif" font-size="18" font-weight="bold" fill="#101828">
+<text x="748" y="146">21</text><text x="440" y="221">1</text><text x="340" y="296">0</text><text x="340" y="371">0</text>
+</g>
+</svg>

@@ -7,7 +7,7 @@
 - SwitchBot W3500000 FCC index enumerates internal/external photos, manual, RF test report and metadata-only schematic/block diagram [S2]. This is a traceable teardown route, but pictures have not been dimensioned or component IDs confirmed.
 - FCC is useful for RF identity/exhibit metadata, not a complete product BOM or mechanical validation [S23]. A filing document title must not be promoted to evidence of a component value unless the exhibit itself is inspected.
 - Product support pages offer operational clues for Nuki and August (stiff door, jam, recalibration) but do not reveal their PCBs or motor current [S6,S8].
-- The user-reported ProBots Yale/Philips fetch issue has not been reproduced in this pass; therefore it is not logged as an actual failed fetch. SwitchBot article fetch did fail and is recorded in this task's failed-links CSV.
+- ProBots 搜索 `site:tutorials.probots.co.in` + Yale/Philips teardown 未找到目标页，只返回无关教程；这记录为“未找到来源”而不是重现页面fetch失败。SwitchBot分析页的直接抓取失败记录与FCC文字页标题抽取分开登记。
 
 ## 对比表
 
@@ -23,7 +23,7 @@
 
 - Exact model-specific PCB dimensions, layer count, SoC, H-bridge and sensing parts not found for all competitors.
 - No reliable measured internal photos or component-level teardown extracted.
-- ProBots Yale/Philips URL and exact error were not supplied/retested; no fabricated failure record.
+- ProBots Yale/Philips exact URL still not supplied; domain search returned unrelated pages. No target-page fetch failure is claimed; see T3/T9 failed_links.csv for steps and follow-up.
 
 ## 下一步
 
@@ -32,3 +32,6 @@
 3. Separate verified text/visual facts from inferences, and populate competitor rows only with same evidence granularity.
 
 详细证据：[`detailed.md`](detailed.md)；来源：[`sources.csv`](sources.csv)；失败链接：[`failed_links.csv`](failed_links.csv)。图为信息图/示意，不代表实物测量。
+
+
+T17已新增涵盖用户点名品牌/型号的总采集矩阵（21项，尚未完成拆解），见 [`../T17_竞品采集与拆解矩阵/competitor_matrix.csv`](../T17_竞品采集与拆解矩阵/competitor_matrix.csv)。矩阵中“未找到”表示尚未采集，不表示产品没有该部件。

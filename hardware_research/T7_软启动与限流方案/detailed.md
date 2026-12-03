@@ -4,7 +4,7 @@
 
 ## Evidence and recommendation boundary
 DRV8213 supports integrated current regulation with VREF and analog IPROPI; its RTE package also has stall detection [S14]. This offers a potentially compact route compared with discrete shunt + amplifier, but must be checked against exact current range, package thermal dissipation, PCB copper and motor pulse profile. A manufacturer EVM guide clarifies the 4 A/4.2 μs DRV8213 peak; do not design for a 2 A sustained load based on that headline [S15]. Renesas RAA227063 material can inform dynamic monitoring but has multi-phase-control context [S17].
-**Initial numeric values (e.g. 0.5 A soft limit, 1.0 A hardware trip, 50 mΩ shunt) are design hypotheses from project notes only.** At 0.5/1.0/2.0 A, 50 mΩ dissipates I²R = 12.5/50/200 mW respectively, before pulse duty and temperature; actual shunt tolerance/TCR and Kelvin layout matter. Integrated current mirrors avoid external shunt area but still require calibration/threshold validation. Proposed sequence: controlled ramp, short inrush blanking, current/position sampling, low-voltage-aware limits, one bounded retry only if safe; no parameter is approved for firmware or production.
+**Historical draft values (0.5 A soft limit, 1.0 A hardware trip, 50 mΩ shunt) are project hypotheses only, not approved settings; latest requested values are separately recalculated later in this file.** At 0.5/1.0/2.0 A, 50 mΩ dissipates I²R = 12.5/50/200 mW respectively, before pulse duty and temperature; actual shunt tolerance/TCR and Kelvin layout matter. Integrated current mirrors avoid external shunt area but still require calibration/threshold validation. Proposed sequence: controlled ramp, short inrush blanking, current/position sampling, low-voltage-aware limits, one bounded retry only if safe; no parameter is approved for firmware or production.
 
 ## 设计师比较
 
@@ -45,3 +45,14 @@ DRV8213 supports integrated current regulation with VREF and analog IPROPI; its 
 
 ### 候选筛选说明
 DRV8213为集成检测/限流方向优先评估；DRV8212/DRV883x更适合分别作超低睡眠、低压小板候选；TC78H660FTG工作电压下限2.5 V与单节锂电低压边界有冲突风险；L9110不宜在未核实原厂和热行为前用于可靠性决策。以上均未结合实际马达堵转波形，不能形成最终选型。
+
+### 用户要求值的算术核验（均为待核验假设，不是选型）
+
+|项目|最小值/下限|最大值/上限|典型/算例|条件|故障或风险关系|可靠度|
+|---|---:|---:|---:|---|---|---|
+|软限流候选|0.8 A|1.0 A|0.9 A算术中心|待锁定电机额定/堵转波形后调参|低于约2 A堵转线索时可能无法起动/完成行程；阈值过高则失去保护|项目假设、待实测|
+|硬件保护候选|—|约3 A trip (待设)|—|比较器/驱动OCP阈值、公差、去毛刺、温度、脉冲额定均未核|误设过低可能误动作；过高可能让电机、驱动、电芯/触点超限|项目假设、待器件数据/测试|
+|分流电阻|20 mΩ假设|20 mΩ假设|2 A时压降40 mV、瞬时功耗80 mW；1 A时20mV/20mW；3 A时60mV/180mW|电阻公差、TCR、脉冲持续时间、铜箔/Kelvin路径未核|若2 A持续50 ms，理想电阻脉冲能量4mJ；是否安全须看电阻pulse curve/重复率|算术准确；参数未经批准|
+|PWM启动|30%|85%|20ms线性步进（1ms）|不替代50ms inrush blanking；线性占空比不代表线性转矩/电流|低电量/低温时加速变慢，锁舌可能卡在行程中；须设总动作超时和有限重试|软件候选，台架验证待做|
+
+`code/soft_start_profile.py` 生成30%→85%/20ms的测试调度；`code/limit_calc.py`计算I²R、shunt阈值与脉冲能量。50ms blanking、保护trip和retry backoff尚未通过本项目硬件状态机/波形验证，因此不能称为已实现控制方案。

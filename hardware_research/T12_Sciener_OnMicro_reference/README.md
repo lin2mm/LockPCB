@@ -5,7 +5,7 @@
 ## 给设计师的结论
 
 1. Sciener 的主板技术手册确实是与本项目高度相关的参考资料：它是 Hangzhou Sciener Intelligent Control Technology Co., Ltd.《智能锁主板技术手册》，覆盖多款 BLE/酒店/公寓锁板、模块、接口和尺寸图。用户提供的 Drive 文件链接在本目录 `sources.csv`。OCR/文本提取结果包含不同型号的电压、电流、接口及尺寸信息，但必须回到 PDF 对应型号页核对，不能跨型号抽取。
-2. Sciener 官网公开的产品清单列有 BLE module **SN-9243，24.5×29 mm** 等产品外形尺寸；这是其目录给出的某产品尺寸，不是 PCB 内部线路/BOM，也不表示可用于 14×50 mm 项目板或 retrofit 锁。
+2. Sciener 官网产品目录在本轮重抓成功（sciener.cn 路径解析到 sciener.com），列 BLE module **SN-9243，24.5×29 mm** 及多款PCBA标题/尺寸。完整目录页文字抄录及未证实边界见 [`sciener_catalog_capture.md`](sciener_catalog_capture.md)；不代表PCB内部线路/BOM，也不表示可用于14×50mm项目板或retrofit锁。
 3. OnMicro 官方资料显示其 OM6621 系列覆盖低功耗 BLE SoC；OM6621F 页面列出 QFN20 3×3 mm / QFN32 4×4 mm、1.8–3.6 V；OM6621P 更高资源版本有 QFN48 6×6 mm、QFN64 7.5×7.5 mm 等型号，具体可供电范围依型号不同。官方智能指纹锁方案页称 OM6621PW 可承载第三方指纹算法，并提到与赛脑等厂商/方案商的认可合作。但这**不能证明**任何一块 Sciener 指定 PCBA 装有 OM6621PW。
 4. 用户将“主芯片优先昂瑞微”定为当前器件调研方向。它是选型偏好，不是已批准 MPN。现有项目的 1S 锂电输入线索最高可到 4.2 V，而上述 BLE SoC 资料列出的供电上限为 3.6 V；所以若所选电芯确为 1S Li-ion，不能未经电源方案核验就把电芯直连这些芯片，须评估稳压、静态电流、发射瞬态和低电量边界。
 
@@ -27,4 +27,4 @@
 - 对昂瑞微器件逐个 suffix 核对 datasheet、硬件指南、SDK/蓝牙认证、供货与开发环境；先做功耗/IO/封装/供电差异表，再决定是 SoC、模块还是现有 BLE 模组。
 - 由于此产品目前是 BLE + 电机的小板，建议先比较紧凑型 SoC（如 OM6621F 的实际可用型号）与已认证模块的总面积/外围件/RF 风险，而不是只比较裸芯片面积。
 
-细节见 [`detailed.md`](detailed.md)，来源和访问路径见 [`sources.csv`](sources.csv)。示意图不是 Sciener 原理图/PCB 图；测试脚本只验证资料包装与模型边界。
+细节见 [`detailed.md`](detailed.md)，来源和访问路径见 [`sources.csv`](sources.csv)。Sciener目录页本轮成功；赛脑PDF仍仅有聚合OCR文本，未完成原PDF逐页图像对照；不得称为“型号-尺寸-芯片逐页确认表”。示意图不是 Sciener 原理图/PCB 图；测试脚本只验证资料包装与模型边界。

@@ -46,3 +46,22 @@
 - **F (manual mirror, medium reliability):** W3500000 mirror states 4 AA dry cells at 1.5 V each, size 120×59×83.9 mm, indoor-only use and operating temperature −10 to 45 °C. Battery warning is triggered below 20% and indicates sound/red light each lock/unlock; manual warns depleted cells can prevent locking/unlocking and advises carrying a physical key [S9]. These are operator/manual claims; do not interpret 20% as cell SOC or the pack as confirmed series wiring without schematic.
 - **I:** The on-door mechanical key path and battery-depletion fallback are explicitly part of user guidance; installation removes/replaces the interior cylinder portion and uses an adaptor matched to the metal rod cross-section [S9]. This supports the importance of the manual access path but is not a measured torque/transmission design.
 - **M:** The user manual contains no measured stall current, torque curve, gear ratio, motor part number or board outline. FCC internal photo contents remain unexamined.
+
+
+## FCC附件文字层逐页核对（本次访问）
+
+已按抓取补救路径重试原始 FCC exhibit 页面，并抓取 FCC 托管附件 `ViewExhibitReport.cfm` 的文字层。附件原图像素仍无法通过该文本工具读取，故以下是**逐页标题记录，不是照片目视分析**。
+
+|内部照片页|工具提取的图注/文本|可以确认|仍无法确认|
+|---:|---|---|---|
+|1|EUT uncover view 1、2|两张拆壳视图存在|器件、外形尺寸、拆解顺序|
+|2|EUT uncover view 3、4|两张拆壳视图存在|同上|
+|3|EUT uncover view 5、6|两张拆壳视图存在|同上|
+|4|Main board top view / RF Chip / Main board rear view|主板正反面及 RF Chip 标签在图注中出现|芯片料号、PCB尺寸/层数、器件顶标|
+|5|Secondary board 1 top/rear view|次板1正反面图注存在|器件与尺寸|
+|6|Secondary board 2 top view / PCB Antenna / rear view|次板2及 PCB antenna 图注存在|天线位置/净空具体尺寸、电路与尺寸|
+|7|Battery / blank below|电池图注存在|电芯型号、串并联、保护板、容量|
+
+FCC 页面 exhibit 文档标题有“EXTERNAL EUT PHOTOS”字样，但附件文本主标题为“EUT INTERNAL PHOTOS”；记录为目录/附件标题不一致。没有把网页缩略图或图注当成照片内可见元件。外部照片附件另有4页，提取标题为 front/rear、left/right、top/bottom 和 accessory。
+
+**人工操作清单（未执行）**：下载原始 PDF；按页原尺寸打开并保存截图；每张照片记录方向/遮挡；用同平面已知尺寸标尺或可靠元件封装尺寸校准像素/mm；若无比例物则尺寸留“未估”；将可读芯片顶标另行反查原厂数据手册；记录 PCB 最大轮廓、厚度、层数（层数仅从原文件/板边/实物确认，不凭照片猜）；对每项写图号、参考尺寸、像素长度、估尺误差及F/I/M。任务专属 `code/scale_estimate.py` 仅计算已知参考物下的照片比例估尺和误差，输入仍需人工量像素。

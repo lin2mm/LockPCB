@@ -46,3 +46,15 @@ Coding status: **5 narrative fragments** identified from two indexed public thre
 |A5|Nuki Ultra thread|Physical control button reportedly jammed and device unavailable|Reported after repeated use; root cause not established|Support ticket/replacement reported|No key damage measurement|Low; S15|
 
 This is not an acceptable T4 deliverable: 5 narrative units vs **minimum 100 distinct, de-duplicated, model/date-specific reviews**; no double-coder agreement, sampling frame, region/temperature/cell metadata, or source archive. Do not compute percentages or claim these represent product reliability. The minimum-vs-maximum-vs-failure comparison cannot be made from anecdotes because no measurable current, temperature, torque or voltage values accompany the reports.
+
+## Unified case table (values absent from each anecdote are explicitly unreported)
+
+|Indicator|Minimum|Maximum|Typical|Test conditions (temperature/voltage/cell/door-load)|Observed failure|Numeric relation to failure|Specific source|Reliability|
+|---|---|---|---|---|---|---|---|---|
+|A1 report values|未报告|未报告|未报告|temperature/voltage/SOC/cell chemistry/door load all unreported; only poster hypothesis of loaded sag|Repeated jam/overturn; calibration issue|No paired measurement; causal relation unknown|[SwitchBot public thread](https://www.reddit.com/r/TrySwitchBot/comments/19dnrol/Switchbot_Lock_jamming_battery_issue/)|User allegation, low|
+|A2 report values|未报告|未报告|未报告|temperature/voltage/SOC/cell chemistry/door load unreported|Reported jam despite app showing high battery|No loaded voltage measured; cause unknown|[SwitchBot public thread](https://www.reddit.com/r/TrySwitchBot/comments/19dnrol/Switchbot_Lock_jamming_battery_issue/)|User allegation, low|
+|A3 report values|未报告|未报告|未报告|temperature/voltage/SOC/cell chemistry/door load unreported|Position/calibration issue|No numerical data; key operation is only proposed context|[SwitchBot public thread](https://www.reddit.com/r/TrySwitchBot_Lock_jamming_battery_issue/)|User allegation, low|
+|A4 report values|未报告|未报告|未报告|temperature/voltage/SOC/cell chemistry/door load unreported|Motor blocked/noise/intermittent motion|No torque/current/temperature pair; multiple possible causes|[Nuki public thread](https://www.reddit.com/r/Nuki/comments/1u01hsg/Motor_Blocked_Again_a_nightmare/)|User allegation, low|
+|A5 report values|未报告|未报告|未报告|temperature/voltage/SOC/cell chemistry/door load unreported|Button/device reportedly unavailable|No numeric measurements or verified key breakage|[Nuki public thread](https://www.reddit.com/r/Nuki/comments/1u01hsg/Motor_Blocked_Again_a_nightmare/)|User allegation, low|
+
+These are five short exploratory narrative summaries already in the local research packet, not verbatim comment text. The corpus has no 50 or 100 source-backed quote records; exact first-50-comment return is therefore unavailable and must not be fabricated.

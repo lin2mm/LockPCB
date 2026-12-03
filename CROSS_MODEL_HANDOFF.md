@@ -2,14 +2,14 @@
 
 **用途：** 将用户多轮对话、仓库/分支状态、已有索引树、新增 Sciener/昂瑞微资料，以及明确的下一步交给另一位模型/工程师。此文件是交接摘要，不替代各个证据文件或原始 CAD/PDF。
 
-**用户指定的交接日期：** 2026-12-03。**本次实际执行/资料访问日期：** 2026-10-16（UTC，按本次执行环境日期）。前者仅作为用户要求写入的项目交接标记，不表示本次研究发生在未来日期；逐条 sources.csv 使用实际访问日期。
+**用户指定项目日期：** 2026-12-03（不是来源访问时间）。本轮在调研工具调用前运行 `date -u` 得到 `2026-12-03 05:21:02 UTC`；但 Arena会话日期为2026-10-16，两者冲突。对本轮实际调用的 Sciener目录、FCC附件和NCR18500A PDF，sources.csv按用户要求使用沙箱UTC时钟日期2026-12-03，并在来源备注披露冲突；早期来源访问记录保留2026-10-16，未做批量更改。页面服务器时间不是访问日期。
 **仓库：** `lin2mm/LockPCB`
 **当前工作分支：** `arena/3b84c22f-lockpcb`（不要改名或切换）
 
 ## 1. 先读这些索引和交接入口
 
 - [根目录索引树](INDEX_TREE.md)：仓库文件/专题导航。
-- [硬件调研索引树](hardware_research/INDEX_TREE.md)：T1–T16 状态与研究包链接。
+- [硬件调研索引树](hardware_research/INDEX_TREE.md)：T1–T17 状态与研究包链接。
 - [当前跨模型交接](CROSS_MODEL_HANDOFF.md)：本文件。
 - [原 Session Handoff](SESSION_HANDOFF.md)：原项目连续性注意事项。
 - [项目状态](PROJECT_STATE.md)：PCB 与机械现状。
@@ -17,11 +17,11 @@
 - [用户提供的赛脑主板技术手册 PDF](https://drive.google.com/file/d/1zH--lBVYl9QrjViGLL6x3ztrg9ALT6Iq/view?usp=drivesdk)（Google Drive 权限受用户分享设置控制）。
 - [GitHub session branch tree](https://github.com/lin2mm/LockPCB/tree/arena/3b84c22f-lockpcb)。
 
-## 2. 分支、GitHub 与工作区状态（必须先确认）
+## 2. 分支、GitHub 与工作区状态（本轮已对齐）
 
-本轮已执行 `git fetch origin arena/3b84c22f-lockpcb` 并完成文件级核对：fetch 前本地 HEAD 为 `52bd23f1a57e35f30c84520347ed3915241bab5a`，远端 ref 为 `0a2f890de5fbf6dd979da3ebb817c3cf10d5a984`。远端共有138个tracked文件；126项内容一致、12项不同、本地无缺失tracked文件。已把原有本地工作区（含未跟踪资料）归档到临时备份，再在当前固定分支执行 `git merge --ff-only origin/arena/3b84c22f-lockpcb`，随后恢复本地文件覆盖层；当前 HEAD 为远端 `0a2f890de5fbf6dd979da3ebb817c3cf10d5a984`。未使用 reset/force push。
+本轮先 `git fetch origin`，发现当前沙箱checkout仍在初始提交 `52bd23f1a57e35f30c84520347ed3915241bab5a`，远端固定分支为 `bc6016bd0318a6a50ed55ee8980cd4e6ad24dab2`。将本地工作区完整归档到 `/tmp/lockpcb-before-20261203.tgz`，并用 stash 临时保全未跟踪文件；随后只在固定分支执行 `git merge --ff-only origin/arena/3b84c22f-lockpcb`。恢复后确认覆盖层与远端内容一致，无额外丢失/冲突。未使用 reset 或 force-push。
 
-恢复后仍有本地对远端12项文件的修改、根交接/索引文件及T12/T13–T16研究包待审核与提交。远端旧版本在 Git 历史中可通过 `git show origin/arena/3b84c22f-lockpcb:<path>` 追溯；本次恢复的是本地覆盖版本，差异仍须人工确认后提交。当前尚未创建提交或推送；禁止声称已同步。
+本轮新增/修改文件当前尚未提交（待末尾验证后提交）；分支仍为 `arena/3b84c22f-lockpcb`。推送前再次 fetch/核对 HEAD/ref；只推送到该固定分支。
 
 ## 3. 产品与项目目标（历轮对话约束汇总）
 
@@ -60,9 +60,9 @@ OnMicro（昂瑞微）官方网页包括：
 
 相关资料包：`hardware_research/T12_Sciener_OnMicro_reference/`；T12 sources CSV 列有具体链接、来源类型与限制。
 
-## 6. T1–T16 本轮研究进度（非最终完成）
+## 6. T1–T17 本轮研究进度（非最终完成）
 
-- **T1:** FCC exhibit 元数据已复核；W3500000 手册镜像提供4×AA、120×59×83.9 mm、−10至45°C、低电量<20%提示。FCC内部照片逐页/器件级分析未完成，20 kgf·cm 仍是低置信度二手说法。
+- **T1:** FCC exhibit 元数据已复核；W3500000 手册镜像提供4×AA、120×59×83.9 mm、−10至45°C、低电量<20%提示。FCC 7页文字图注逐页登记，但图像像素仍未目视读取，器件级分析未完成，20 kgf·cm 仍是低置信度二手说法。
 - **T2:** 已有诊断状态机与竞品支持证据首轮包；没有项目电机波形、故障样本或经验证阈值。
 - **T3:** 目录含4个产品线/型号条目；仅一篇老款August叙述式拆解，尚无任何竞争板测量、层数或BOM确认。
 - **T4:** 5条探索性叙事片段，不满足100条最低抽样；距最低值差95，不能计算频率/故障率。
@@ -73,25 +73,27 @@ OnMicro（昂瑞微）官方网页包括：
 - **T9:** Yale Linus L2原厂brochure：52×146×46 mm（不含旋钮）、662 g、可充锂电与手动内旋钮；无内部传动/扭矩/PCB数据。
 - **T10:** GlobalLockSummary `catalog.json` 可访问且声明CC BY 4.0；Adapter/锁族页面数值仅第三方线索，需按标准和实测核验并署名。无普遍兼容性结论。
 - **T11:** 18500与18650均为用户确认系列，共板仍是目标；新增NCR18500A和Keeppower等候选资料，exact MPN/保护/机械配合未定。18650的3.0–4.2V不可推广至18500。
-- **T12:** OnMicro OM6621F/OM6621P/OM6626官方资料及Sciener手册索引；没有特定Sciener板的BOM/顶标证明使用昂瑞微料号。
-- **T13–T16:** 新建分域稳压候选（3项）、P0/P1/P2验证门（5/3/2项）、4通道示波器方案（无波形）及7项工程建议；均非实测或器件批准。
+- **T12:** OnMicro OM6621F/OM6621P/OM6626官方资料；Sciener目录已重抓并转录产品标题、型号和尺寸（SN-9243 BLE module 24.5×29mm等）；没有特定板的BOM/顶标证明昂瑞微料号。赛脑PDF仅聚合OCR，原页图像未逐页校对。
+- **T13–T16:** 分域稳压候选（3项）、P0/P1/P2验证门（5/3/2项）、示波器方案（0条波形）及7项工程建议；均非实测或器件批准。
 
-详见 `hardware_research/INDEX_TREE.md` 的数字完成矩阵。按用户标准，当前**0/16任务可宣称完整闭环**，尽管16个任务目录均已存在。
+- **T17:** 新增21个待采集型号/系列台账；一项Lock Pro FCC exhibit已有页标题文字索引，0款实物拆解、0组竞品实测。
+
+详见 `hardware_research/INDEX_TREE.md` 的数字完成矩阵。按用户标准，当前**0/17任务可宣称完整闭环**。
 
 ## 7. 用户明确的交付、证据和执行要求
 
-- 每个 T1–T16 任务目录含 README、detailed、sources.csv、failed_links.csv、figures/、任务专属 code/，并持续更新索引。
+- 每个 T1–T17 任务目录含 README、detailed、sources.csv、failed_links.csv、figures/、任务专属 code/，并持续更新索引。
 - 结论区分原文事实、推断、缺失；链接具体页面。工程师输入的约300 mA运行/2 A堵转、PCB尺寸、电池范围等统一标“待核验”。
 - 测试/评论/案例比较列指标、min/max/typical、测试条件、观察故障/关联、来源与可靠度；没有原文数据的字段明确“未披露/未测”，不补造。
-- 抓取失败依序记录重试与替代；不得虚构失败。ProBots Yale/Philips具体 URL 未从当前交接中获得，不能假报本轮重现失败；应取得确切链接后再尝试。
+- 抓取失败依序记录重试与替代；不得虚构失败。本轮按 `site:tutorials.probots.co.in` 搜索 Yale/Philips teardown，结果未找到目标拆解页（返回无关电子教程），这是搜索发现失败而非复现页面抓取失败。确切URL仍需用户提供后再重试；步骤记在T3/T9 failed_links.csv。
 - 完成度表含具体数字、目标差距；未完成项按P0/P1/P2列最小设备和步骤。
 - 18500/18650均存在且目标尽量共板；V1仍为1S 18650方向，精确型号未定。18500独立核验电气/机械参数。
 - 最小PCB、保护、钥匙手动路径、适配器失效安全是核心风险；不得承诺普遍兼容。
 
 ## 8. 下一步优先级（继续在固定分支）
 
-1. 完成当前CSV/脚本/目录检查，逐文件核验本地变更与远端commit内容，确认仍保留远端新增CI/PCB/文档；随后仅在 `arena/3b84c22f-lockpcb` 提交并推送，不force-push。
-2. 访问FCC PDF逐页查看Lock Pro内外照片，逐图记录可见结构、标尺/视角限制、可读器件字样及无法识别项；不推断看不到的PCB细节。
+1. 完成本轮CSV/脚本/目录测试与diff检查；提交并推送至固定分支，不force-push。
+2. 继续对照FCC PDF原始图像逐页目视审阅；本轮仅取到文字标题，尚未实现芯片/尺寸识别。
 3. 获取ProBots Yale/Philips/reversetobuild相关的准确原URL，按原URL、canonical/mirror、archive/search、PDF/FCC/专利/论坛等规定顺序实际重试并记录结果。
 4. T4按预注册抽样规则补至至少100条去重评论，编码型号/日期/地区/故障/负载/电池/温度/解决方式；报告样本范围而非人口发生率。
 5. 完成T5/T15真实数据前，继续只用假设模型/公开案例做敏感度分析；不得把公开案例曲线当本品。

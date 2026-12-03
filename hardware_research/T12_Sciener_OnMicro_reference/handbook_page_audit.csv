@@ -1,0 +1,10 @@
+model,manual_pdf_page_number,model_text_on_original_page,dimensions_as_printed,chip_marking_or_MPN,source_or_page_link,verification_state,action
+SN-9134,未逐页核验,OCR中出现SN-9134但无法绑定到规格行,未确认,未找到,https://drive.google.com/file/d/1zH--lBVYl9QrjViGLL6x3ztrg9ALT6Iq/view?usp=drivesdk,OCR线索而非原页事实,打开PDF原页确定型号/尺寸/芯片顶标
+SN-9243,未逐页核验,OCR目录与官网目录均出现该型号,官网目录24.5*29mm（BLE module标签）;手册尺寸未确认,未找到,https://sciener.com/productionCenter/hardwareProducts,尺寸来自官网目录而非手册逐页读图,核对手册原页/模块丝印与封装
+SN-9149,未逐页核验,OCR中出现SN-9149,官网目录列出60*41mm和70*42.5mm（Apartment/home lock PCBA分类；页内多尺寸归属需详情页核对）,未找到,https://sciener.com/productionCenter/hardwareProducts,官网目录文字；不能归为手册核验结论,回查手册对应页并确认哪块板对应尺寸
+SN-9161,未逐页核验,OCR中出现SN-9161,未确认,未找到,https://drive.google.com/file/d/1zH--lBVYl9QrjViGLL6x3ztrg9ALT6Iq/view?usp=drivesdk,OCR线索而非原页事实,查看原页标注并测板
+SN-9274,未逐页核验,OCR中出现SN-9274,官网目录Small lock PCBA列40*54mm和17*31mm；一项多尺寸含义需详情页核对,未找到,https://sciener.com/productionCenter/hardwareProducts,官网目录文字；不是手册逐页核验,分别识别主板/子板并校验尺寸归属
+SN-9284,未逐页核验,OCR中出现SN-9284,官网目录列42.5*70mm和26.6*9.5mm（Apartment/home lock PCBA分类；归属待确认）,未找到,https://sciener.com/productionCenter/hardwareProducts,官网目录文字；不是手册逐页核验,回查手册原页并确认配对含义
+SN-419,未逐页核验,OCR中出现SN-419,官网目录Apartment PCBA列36*60mm,未找到,https://sciener.com/productionCenter/hardwareProducts,官网目录文字；不是手册逐页核验,回查手册原页/器件顶标
+SN-491,未逐页核验,OCR文本含WiFi模块线索;官网目录明确为WiFi module,SN-491官网目录尺寸20*30.5mm,未找到,https://sciener.com/productionCenter/hardwareProducts,官网目录文字；不是BLE模块，芯片仍未知,核查技术手册和模块背面丝印
+SN-9134 BLE module,未逐页核验,OCR文本出现SN-9134 Bluetooth module,未确认,未找到,https://drive.google.com/file/d/1zH--lBVYl9QrjViGLL6x3ztrg9ALT6Iq/view?usp=drivesdk,OCR模型目录线索；不能视为图像实核,查看原页/测尺寸/查芯片

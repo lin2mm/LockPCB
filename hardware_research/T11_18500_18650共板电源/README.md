@@ -1,6 +1,6 @@
 # 18500 and 18650 shared-PCB power architecture
 
-**状态：桌面研究/证据整理完成（本轮）；实物测试和兼容验证未完成。**
+**状态：部分桌面研究已整理；具体电芯、保护和共板边界未确认；实物测试和兼容验证未完成。**
 
 ## 给设计师的结论
 
@@ -28,4 +28,4 @@ A common PCB concept should isolate common electronics from variant-specific cel
 2. Make a variant matrix for mechanical envelope, contacts, wiring and protection; keep variant-specific carrier/adapter until CAD and fit checks are proven.
 3. Validate common PCB with worst-case voltage, pulse and thermal corners for both chemistries; test each pack independently before compatibility claims.
 
-详细证据：[`detailed.md`](detailed.md)；来源：[`sources.csv`](sources.csv)；失败链接：[`failed_links.csv`](failed_links.csv)。图为信息图/示意，不代表实物测量。
+详细证据：[`detailed.md`](detailed.md)；来源：[`sources.csv`](sources.csv)；失败链接：[`failed_links.csv`](failed_links.csv)。`code/cell_screen.py`区分规格数字头间距和“持续/热定义已核”标志；数值筛选不等于批准。图为信息图/示意，不代表实物测量。
