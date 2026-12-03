@@ -62,4 +62,4 @@ LockPCB workspace
 
 ## Status caveat
 
-At the latest workspace reconciliation, the current branch fast-forwarded to remote `bc6016b`; this turn adds local edits; no force push is permitted. Commit/push status is recorded in the cross-model handoff.
+The current session branch is `arena/3b84c22f-lockpcb`; research/index changes are committed and pushed without force. See `CROSS_MODEL_HANDOFF.md` for commit and synchronization details.

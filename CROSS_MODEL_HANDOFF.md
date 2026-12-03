@@ -21,7 +21,7 @@
 
 本轮先 `git fetch origin`，发现当前沙箱checkout仍在初始提交 `52bd23f1a57e35f30c84520347ed3915241bab5a`，远端固定分支为 `bc6016bd0318a6a50ed55ee8980cd4e6ad24dab2`。将本地工作区完整归档到 `/tmp/lockpcb-before-20261203.tgz`，并用 stash 临时保全未跟踪文件；随后只在固定分支执行 `git merge --ff-only origin/arena/3b84c22f-lockpcb`。恢复后确认覆盖层与远端内容一致，无额外丢失/冲突。未使用 reset 或 force-push。
 
-本轮新增/修改文件当前尚未提交（待末尾验证后提交）；分支仍为 `arena/3b84c22f-lockpcb`。推送前再次 fetch/核对 HEAD/ref；只推送到该固定分支。
+本轮研究更新已提交并推送至固定分支 `arena/3b84c22f-lockpcb`；工作区与远端对齐。之后新增交接状态修订也只会提交、推送到此分支；禁止强推。当前远端同步状态须以最终 `git status` 与 `git rev-parse` 核验为准。
 
 ## 3. 产品与项目目标（历轮对话约束汇总）
 
