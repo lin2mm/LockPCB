@@ -16,11 +16,13 @@ Mechanical path for a retrofit is conceptually key/tailpiece → interior coupli
 | Key direct path / clutch | Not found for exact Yale model | TBD; keep access requirement and verify cylinder compatibility |
 | Motor position/gear ratio | Not found | No quantitative data |
 | Lock-turn load | Not found | Must measure on exact lockset with appropriate fixture |
+Task-specific `code/evidence_gate.py` audits whether exact model, internal mechanism evidence, motor/gear data, key override, adapter geometry, torque and test conditions are documented. With current exterior-only evidence, 1/7 fields are supplied and approval remains false; a complete record still does not auto-approve fit/safety.
+
 ## 证据边界与缺项
 
 - Exact Yale model, lock family, cylinder/tailpiece dimensions and key/bypass behavior unspecified.
 - No primary mechanical section drawing, clutch construction, torque or backlash measurements.
-- 按 `site:tutorials.probots.co.in` 搜索 Yale/Philips teardown 后只返回无关教程；准确文章 URL 未提供，因此没有重现页面抓取失败，也未读取其拆解内容（见 failed_links.csv）。
+- ProBots Yale/Philips target URL was supplied and retried; body/metadata were unavailable. Exact HTTPS, www, HTTP, root, WP REST, archive, path/title/site and video searches are documented in T3 `failed_links.csv`; no ProBots content is claimed.
 
 ## 下一步
 

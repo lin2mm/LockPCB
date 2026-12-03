@@ -20,7 +20,7 @@ Mechanical path for a retrofit is conceptually key/tailpiece → interior coupli
 
 - Exact Yale model, lock family, cylinder/tailpiece dimensions and key/bypass behavior unspecified.
 - No primary mechanical section drawing, clutch construction, torque or backlash measurements.
-- Tutorials.probots.co.in specific URL/error not available/retested; no failure asserted.
+- The exact user-provided ProBots URL was retried, but the page body/metadata were unavailable; no content is attributed to it. Full stepwise results are in T3/failed_links.csv.
 
 ## 建议后续步骤
 

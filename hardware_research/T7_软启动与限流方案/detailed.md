@@ -3,7 +3,7 @@
 **研究边界：** 桌面调研与仿真；没有采购、制造、固件烧录或真实硬件测试。文中 F=来源可直接支持的原文事实；I=工程推断/方案；M=缺失。每一项结论通过 [Sx] 指向 `sources.csv` 的具体 URL。
 
 ## Evidence and recommendation boundary
-DRV8213 supports integrated current regulation with VREF and analog IPROPI; its RTE package also has stall detection [S14]. This offers a potentially compact route compared with discrete shunt + amplifier, but must be checked against exact current range, package thermal dissipation, PCB copper and motor pulse profile. A manufacturer EVM guide clarifies the 4 A/4.2 μs DRV8213 peak; do not design for a 2 A sustained load based on that headline [S15]. Renesas RAA227063 material can inform dynamic monitoring but has multi-phase-control context [S17].
+DRV8213 supports integrated current regulation with VREF and analog IPROPI; its RTE package also has stall detection ([TI datasheet](https://www.ti.com/lit/ds/symlink/drv8213.pdf)). This offers a potentially compact route compared with discrete shunt + amplifier, but must be checked against exact current range, package thermal dissipation, PCB copper and motor pulse profile. The [TI EVM guide](https://www.ti.com/lit/ug/slvuco1a/slvuco1a.pdf) clarifies the 4 A/4.2 μs DRV8213 peak; do not design for a 2 A sustained load based on that headline. Renesas RAA227063 material can inform dynamic monitoring but has multi-phase-control context [S17].
 **Historical draft values (0.5 A soft limit, 1.0 A hardware trip, 50 mΩ shunt) are project hypotheses only, not approved settings; latest requested values are separately recalculated later in this file.** At 0.5/1.0/2.0 A, 50 mΩ dissipates I²R = 12.5/50/200 mW respectively, before pulse duty and temperature; actual shunt tolerance/TCR and Kelvin layout matter. Integrated current mirrors avoid external shunt area but still require calibration/threshold validation. Proposed sequence: controlled ramp, short inrush blanking, current/position sampling, low-voltage-aware limits, one bounded retry only if safe; no parameter is approved for firmware or production.
 
 ## 设计师比较
@@ -30,7 +30,7 @@ DRV8213 supports integrated current regulation with VREF and analog IPROPI; its 
 
 ## 复现/检查
 
-目录 `code/` 内提供范围受限的 Python smoke test，检查任务的计算/分类约束；它不替代硬件验证。运行：`python3 -m unittest discover -s code -p 'test_*.py'`。
+目录 `code/` 内包括软启动时序、分流器/脉冲功耗计算与任务专属驱动器电压/电流/导通损耗审计及单元测试；结果依赖输入假设，不替代SOA/热仿真和硬件验证。运行：`python3 -m unittest discover -s code -p 'test_*.py'`。
 
 
 ## 6款驱动器初筛（数据手册额定值不等于本板可持续电流）
@@ -56,3 +56,16 @@ DRV8213为集成检测/限流方向优先评估；DRV8212/DRV883x更适合分别
 |PWM启动|30%|85%|20ms线性步进（1ms）|不替代50ms inrush blanking；线性占空比不代表线性转矩/电流|低电量/低温时加速变慢，锁舌可能卡在行程中；须设总动作超时和有限重试|软件候选，台架验证待做|
 
 `code/soft_start_profile.py` 生成30%→85%/20ms的测试调度；`code/limit_calc.py`计算I²R、shunt阈值与脉冲能量。50ms blanking、保护trip和retry backoff尚未通过本项目硬件状态机/波形验证，因此不能称为已实现控制方案。
+
+
+## DRV8213 / DRV8214 / DRV8234 电源与负载交叉筛查（2026-12-03项目钟日期；仅资料筛查）
+
+| Item | min / max / typical | Test condition / source statement | Engineering relation / fault | Classification and reliability |
+|---|---|---|---|---|
+| DRV8213 VM | 1.65–11 V | TI datasheet [S14] | The 3.0–4.2 V user lead lies in the voltage range, but no exact cell transient/thermal proof | Manufacturer datasheet fact; high |
+| DRV8213 peak | 4 A for ~4.2 µs per TI EVM guide [S15] | Short peak statement, not a motor actuation waveform | Does not support assuming 2 A continuous/stall performance; pulse and repetitive limits need independent verification | Manufacturer guide fact; high for stated duration |
+| DRV8214 VM / motor current | 1.65–11 V; 4 A peak / 2 A RMS; 240 mΩ typical HS+LS | TI product datasheet [S18](https://www.ti.com/lit/ds/symlink/drv8214.pdf) | 2 A project stall lead equals the RMS number, so arithmetic margin is zero before thermal derating. At 2 A the simplified bridge conduction estimate is 2²×0.24=0.96 W, excluding switching, deadtime, PWM waveform, temperature and board heat spreading | Manufacturer facts high; application inference conditional |
+| DRV8234 VM / motor current | 4.5–38 V; 3.7 A peak / 2 A RMS; 600 mΩ typical HS+LS | TI datasheet [S19](https://www.ti.com/lit/ds/symlink/drv8234.pdf) | Does not overlap direct 1S 3.0–4.2 V user range. At 2 A simplified 2²×0.60=2.4 W, but this arithmetic does not make it valid at a below-minimum VM | Manufacturer facts high; screen only |
+| DRV8214/8234 functions | IPROPI/current regulation, sensorless ripple counting, stall reporting; soft-start/stop as described in datasheet | Feature list, not a guarantee of jam classification on this gearbox/motor | Ripple amplitude/filter/tuning and startup/stall windows may produce misses or false trips; compare to encoder/current traces | Manufacturer feature facts high; project performance untested |
+
+**Decision rule:** treat the ~300 mA nominal/~2 A stall values as user/engineer hypotheses, not lab results. For the 1S design, DRV8214 merits a bench candidate because VM range overlaps the 18650 lead; it has no numerical margin against a 2 A RMS hypothesis. DRV8213 remains a sensing/integration candidate only after motor-pulse and thermal qualification; its 4 A peak duration is not a continuous rating. DRV8234 is not compatible with direct 1S supply. No device is selected.

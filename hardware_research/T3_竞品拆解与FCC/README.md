@@ -4,10 +4,10 @@
 
 ## 给设计师的结论
 
-- SwitchBot W3500000 FCC index enumerates internal/external photos, manual, RF test report and metadata-only schematic/block diagram [S2]. This is a traceable teardown route, but pictures have not been dimensioned or component IDs confirmed.
+- SwitchBot W3500000 FCC index enumerates internal/external photos, manual, RF test report and metadata-only schematic/block diagram [S2]. This is a traceable FCC photo-document route only; it does not establish that a physical teardown was performed here. Picture pixels remain unreviewed; dimensions and component IDs are unconfirmed.
 - FCC is useful for RF identity/exhibit metadata, not a complete product BOM or mechanical validation [S23]. A filing document title must not be promoted to evidence of a component value unless the exhibit itself is inspected.
 - Product support pages offer operational clues for Nuki and August (stiff door, jam, recalibration) but do not reveal their PCBs or motor current [S6,S8].
-- ProBots 搜索 `site:tutorials.probots.co.in` + Yale/Philips teardown 未找到目标页，只返回无关教程；这记录为“未找到来源”而不是重现页面fetch失败。SwitchBot分析页的直接抓取失败记录与FCC文字页标题抽取分开登记。
+- ProBots 目标文章已有用户给定准确URL；本轮实际重试HTTPS、www、HTTP、根页及WP REST均失败。Wayback报告未归档；exact-path/title/site/video搜索无目标结果。由于目标HTML无法取得，canonical/alternate/OG等元数据不可读取（不是“字段为空”）。逐阶段记录见 `failed_links.csv`。
 
 ## 对比表
 
@@ -23,7 +23,7 @@
 
 - Exact model-specific PCB dimensions, layer count, SoC, H-bridge and sensing parts not found for all competitors.
 - No reliable measured internal photos or component-level teardown extracted.
-- ProBots Yale/Philips exact URL still not supplied; domain search returned unrelated pages. No target-page fetch failure is claimed; see T3/T9 failed_links.csv for steps and follow-up.
+- ProBots Yale/Philips target URL is supplied and retried; no page/article text, archive, repost or matching video recovered. This does **not** imply the article is nonexistent; its content is unavailable in this research pass. See `failed_links.csv` for the full attempt sequence.
 
 ## 下一步
 

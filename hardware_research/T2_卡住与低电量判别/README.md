@@ -8,7 +8,7 @@
 - August's official support directs users to verify correct tailpiece adapter, free rotation off the door, recalibration, and motor reset [S8]. It treats physical binding/alignment as an actionable cause.
 - Search result for Nuki FAQ gives a below-20% notification threshold; Aqara FAQ mirror gives below-20% alert and approximate two weeks, Lockin manual search result gives <10% and approx. seven days. These are model-specific user-facing claims, not transferable battery chemistry thresholds [S7,S12,S13].
 - **Proposal (not validated):** preflight voltage under load plus temperature; measure motor current and position/endpoint sensor; classify undervoltage separately from stalled motion. A voltage-only decision cannot distinguish depleted/high-impedance cell from mechanical jam. A current-only rule confounds cold grease, initial inrush and obstruction.
-- The attached C sample illustrates a finite state machine with explicit timeout/retry limits; thresholds are deliberately configuration inputs and require bench calibration.
+- Task-specific `code/diagnostic_window.py` evaluates synchronized V/I/motion samples using explicit voltage/current/motion thresholds and consecutive-sample window; tests cover current spikes, persistent jam candidate and low-voltage overlap. It is a proposed classifier, not calibrated firmware or a validated threshold set.
 
 ## 对比表
 

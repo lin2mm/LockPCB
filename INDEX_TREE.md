@@ -63,3 +63,5 @@ LockPCB workspace
 ## Status caveat
 
 The current session branch is `arena/3b84c22f-lockpcb`; research/index changes are committed and pushed without force. See `CROSS_MODEL_HANDOFF.md` for commit and synchronization details.
+
+- [Source access-date audit (row-by-row)](hardware_research/ACCESS_DATE_AUDIT.md)

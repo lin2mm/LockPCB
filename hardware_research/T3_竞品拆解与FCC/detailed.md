@@ -3,10 +3,10 @@
 **研究边界：** 桌面调研与仿真；没有采购、制造、固件烧录或真实硬件测试。文中 F=来源可直接支持的原文事实；I=工程推断/方案；M=缺失。每一项结论通过 [Sx] 指向 `sources.csv` 的具体 URL。
 
 ## Evidence
-- SwitchBot W3500000 FCC index enumerates internal/external photos, manual, RF test report and metadata-only schematic/block diagram [S2]. This is a traceable teardown route, but pictures have not been dimensioned or component IDs confirmed.
+- SwitchBot W3500000 FCC index enumerates internal/external photos, manual, RF test report and metadata-only schematic/block diagram [S2]. This is a traceable FCC exhibit route, not a completed physical teardown; pixels remain unreviewed and no dimensions/component IDs are confirmed.
 - FCC is useful for RF identity/exhibit metadata, not a complete product BOM or mechanical validation [S23]. A filing document title must not be promoted to evidence of a component value unless the exhibit itself is inspected.
 - Product support pages offer operational clues for Nuki and August (stiff door, jam, recalibration) but do not reveal their PCBs or motor current [S6,S8].
-- The user-reported ProBots Yale/Philips fetch issue has not been reproduced in this pass; therefore it is not logged as an actual failed fetch. SwitchBot article fetch did fail and is recorded in this task's failed-links CSV.
+- The user supplied exact ProBots target URL was actually retried this pass and failed across HTTPS, www, HTTP, domain root and WordPress REST. Wayback reports no capture; exact path/title/site/video searches produced no target/repost/video. No HTML was available, so meta/canonical/alternate/OG fields could not be inspected. These are access failures, not evidence the article does not exist. Every attempt is listed in `failed_links.csv`.
 
 ## 设计师比较
 
@@ -23,7 +23,7 @@
 
 - Exact model-specific PCB dimensions, layer count, SoC, H-bridge and sensing parts not found for all competitors.
 - No reliable measured internal photos or component-level teardown extracted.
-- ProBots Yale/Philips URL and exact error were not supplied/retested; no fabricated failure record.
+- ProBots content remains unavailable after exact-URL and ordered fallback attempts; no article claims are made. See failed_links.csv.
 
 ## 建议后续步骤
 

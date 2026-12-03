@@ -30,7 +30,7 @@ A common PCB concept should isolate common electronics from variant-specific cel
 
 ## 复现/检查
 
-目录 `code/` 内提供范围受限的 Python smoke test，检查任务的计算/分类约束；它不替代硬件验证。运行：`python3 -m unittest discover -s code -p 'test_*.py'`。
+目录 `code/` 内提供电芯数值筛查、内阻压降/功耗/保护门限余量/电容保持时间敏感度计算，以及面向该任务的测试。所有输入条件均显式给出；不是实测，也不替代硬件验证。运行：`python3 -m unittest discover -s code -p 'test_*.py'`。
 
 
 ## 18500候选料号证据（不可泛化为系列参数）
@@ -43,3 +43,19 @@ A common PCB concept should isolate common electronics from variant-specific cel
 
 ### 变体决策边界
 1S 18650仍为V1方向；工程师“3.0–4.2 V”只标**待核验**，不可作为18500供电范围。以上18500规格候选显示不同裸芯/保护型版本的尺寸、电流和保护差异，因此共板只能以所选具体SKU通过电压、脉冲、保护、温度和机械公差测试后成立。
+
+
+## NCR18500A 规格与测试/保护边界（数值逐项记条件）
+
+| Metric | Min / max / typical | Test condition | Failure relation / value-to-fault | Source / confidence |
+|---|---|---|---|---|
+| Capacity spec mirror | minimum 1940 mAh at 0.388 A; typical 2040 mAh listed in model title/secondary listings | Spec mirror states 25°C and 2.5 V endpoint for capacity tests [S30](https://overlander.co.uk/wp-content/uploads/2025/04/2040mAh_Li-Ion_Cell_Specification.pdf) | Capacity cannot be equated with motor pulse capability; low SOC/cold resistance may cause MCU reset or driver UVLO | Candidate-spec mirror; medium, exact original revision unverified |
+| Nominal / charge / cutoff voltage | 3.7 V nominal / 4.2 V charge / 2.5 V cell discharge cutoff | NCR18500A spec text [S30](https://overlander.co.uk/wp-content/uploads/2025/04/2040mAh_Li-Ion_Cell_Specification.pdf) | 2.5 V is cell test cutoff, not a verified product protector threshold | Mirror text; medium |
+| Max discharge entry | 3.88 A | The spec’s line says max discharge; duration, temperature/SOC, and continuous/pulse meaning are not given in that line | Must not claim 3.88 A continuous. Motor leads ~2 A stall are also unmeasured; system pulses still require exact cell and protection validation | Ambiguous source field; medium-low |
+| Cycle-life test current | 1.94 A continuous to 2.5 V, at 25°C, with ≥54 min criterion | Explicit test statement in same mirror [S30](https://overlander.co.uk/wp-content/uploads/2025/04/2040mAh_Li-Ion_Cell_Specification.pdf) | This supports only that specified cycle-life test condition; not a 3.88 A continuous rating | Spec mirror; medium |
+| Independent capacity points | At 0.39 A near 2100 mAh; 2 A: ~1981 mAh/6.9 Wh; 4 A: ~1940 mAh/6.5 Wh | One reviewer’s sample, EBC-A20, self-made holder; charged per stated spec; rest 1–1.5 h; 23.0–24.5°C; each test at least twice, usually 3–5 repetitions [S31](https://secondlifestorage.com/index.php?threads/panasonic-ncr18500a-2000mah-18500-size-li-ion-cells-capacity-test.7629/) | No published population range/lot traceability; capacity results do not prove safe pulse temperature or PCB operation | Independent test/review; medium for that sample, low generalization |
+| Internal resistance | Reviewer reports ~38±1 mΩ at 1.94 A fully charged; spec mirror OCR shows “≥100 mΩ” AC 1 kHz at 50% SOC | Different methods/conditions and potential OCR/identity issue [S30](https://overlander.co.uk/wp-content/uploads/2025/04/2040mAh_Li-Ion_Cell_Specification.pdf), [S31](https://secondlifestorage.com/index.php?threads/panasonic-ncr18500a-2000mah-18500-size-li-ion-cells-capacity-test.7629/) | Conflict makes resistance unsuitable as a design limit; use 38mΩ and 100mΩ only as sensitivity points | Conflicting secondary/spec mirror; low-medium |
+| Protection threshold scenario | 2.75 V assumed only | No exact BMS/protection IC or trip delay/tolerance evidence found | At OCV 3.0 V, I=2 A, R=38mΩ ideal sag 76mV, load 2.924V (174mV over hypothetical 2.75V); at R=100mΩ load 2.800V (50mV over). Contacts/temp/aging can consume margin | Arithmetic exact under assumptions; threshold unverified |
+| Bulk capacitance | 220µF user scenario | Constant 2 A, permitted droop 0.5 V, ideal C only | `t=CΔV/I=55µs`; excludes ESR/ESL/tolerance and is too short to bridge a millisecond-scale motor event | Conditional calculation; not device measurement |
+
+`code/cell_power_sensitivity.py` evaluates sag, I²R and cutoff margin from explicit OCV/R/cutoff values and ideal capacitor hold-up; `test_cell_power_sensitivity.py` checks the equations and given cases. No source here proves the selected 18500 cell, current limit, protector threshold, or 18650 family envelope. Exact lot/MFR data, protector MPN/trip delay, current waveform and cold/low-SOC resistance remain open.

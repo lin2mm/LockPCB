@@ -1,2 +1,2 @@
-source_id,url,title,source_type,accessed_utc,evidence_or_limit,classification,reliability
-S1,../INDEX_TREE.md,LockPCB hardware research index,Project record,2026-10-16,"Open items and initial evidence gaps in workspace; not external validation.",项目记录,Medium
+source_id,url,title,source_type,accessed_utc,evidence_or_limit,classification,reliability,previously_recorded_accessed_utc,access_date_audit
+S1,../INDEX_TREE.md,LockPCB hardware research index,Project record,访问日期未核,Open items and initial evidence gaps in workspace; not external validation.,项目记录,Medium,2026-10-16,早期记录值2026-10-16已逐条检查；当前无原始访问时间戳可独立确认，故访问日期未核。历史值保留在previously_recorded_accessed_utc，不把项目日期或会话日期当访问时间。

@@ -1,2 +1,2 @@
-url,attempted_utc,tool,error,replacement_or_followup
-https://globallocksummary.pages.dev/catalog.json,2026-10-16,fetch_page,"Root-path URL failed; llms.txt indicated /data/catalog.json, which loaded successfully. No data recovery failure remains at the corrected endpoint.",https://globallocksummary.pages.dev/data/catalog.json
+url,attempted_utc,tool,error,replacement_or_followup,previously_recorded_attempted_utc,attempt_date_audit
+https://globallocksummary.pages.dev/catalog.json,访问日期未核,fetch_page,"Root-path URL failed; llms.txt indicated /data/catalog.json, which loaded successfully. No data recovery failure remains at the corrected endpoint.",https://globallocksummary.pages.dev/data/catalog.json,2026-10-16,早期尝试日志原记录2026-10-16；原始时间戳不可独立核验，原值保留。

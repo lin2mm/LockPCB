@@ -17,6 +17,8 @@ Hall sensing gives position/speed or endpoint evidence only with magnet/layout/m
 | Encoder | Position/speed rich | Area, alignment, firmware complexity | Higher observability; likely cost/space trade |
 | DRV8213 RTE stall flag | Integrated sensorless flag | Requires characterize; package 3×3 mm; no inference of app logic | Candidate, not selected or validated |
 | DRV8213 DSG | Small 2×2 mm and IPROPI | No stall output pin | Small board option with MCU algorithm |
+`code/detection_latency.py` calculates the lower/upper detection time implied by sample rate and required consecutive samples, plus sample density per hypothetical motor revolution. Example: 10 samples at 1 kHz imply 9–10 ms window; at 50 Hz they imply 180–200 ms. These are timing arithmetic, not measured sensor performance or false-alarm rates.
+
 ## 证据边界与缺项
 
 - No competitor teardown proves which sensing methods are used in specified commercial models.

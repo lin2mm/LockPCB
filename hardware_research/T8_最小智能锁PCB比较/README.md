@@ -14,6 +14,8 @@ Project baseline is an existing 14×50 mm, 1.20 mm board-outline/thickness input
 | Project board | 14×50 mm, 1.20 mm stated baseline | Project architecture includes BLE/motor; fit/actual routing must be checked | Existing project input; not verified fit |
 | SwitchBot Lock Pro | Not measured | FCC internal photo exhibit exists; content not analyzed | Unknown [S2,S3] |
 | Nuki/August/Yale/Aqara | Not measured | Official support/manual evidence only | Unknown [S6,S8,S10,S11] |
+`code/board_envelope_audit.py` calculates gross/edge-inset area from the user-reported 14×50 mm board outline and an explicit hypothetical 0.5 mm all-edge keepout: 700 mm² gross, 637 mm² inset (91%). The keepout is an assumption only; no actual PCB placement/antenna clearance or competitor size is inferred.
+
 ## 证据边界与缺项
 
 - Comparable measured PCB dimensions, layer count, component list and antenna keepout not found.

@@ -4,7 +4,7 @@
 
 ## 给设计师的结论
 
-A clamping adapter should transmit motor torque to a knob/tailpiece while retaining manual-key path and avoiding damaging torque. No verified SwitchBot/August/Yale dimensions, tolerance stack or material grade are available in this evidence set; the proposal is a design-study concept only. A symmetric split clamp with replaceable contact insert, compliant/preload feature and a deliberately weak replaceable shear feature can be evaluated. This does not claim universal compatibility or a safe breakaway force.
+A clamping adapter should transmit motor torque to a knob/tailpiece while retaining manual-key path and avoiding damaging torque. The third-party [GlobalLockSummary catalog](https://globallocksummary.pages.dev/data/catalog.json) declares CC BY 4.0; any reuse of its data/graphics must attribute GlobalLockSummary, link the source and note modifications. Its dimensions remain leads, not project measurements. No verified SwitchBot/August/Yale dimensions, tolerance stack or material grade are available in this evidence set; the proposal is a design-study concept only. A symmetric split clamp with replaceable contact insert, compliant/preload feature and a deliberately weak replaceable shear feature can be evaluated. This does not claim universal compatibility or a safe breakaway force.
 Material choice (POM vs glass-filled nylon), moisture/creep, friction, temperature and molding tolerances must be based on exact grade supplier data. Fit requires interface geometry and clearance inspection; torque needs a fixture and go/no-go criteria defined from lock/key limits. The current drawing is a labeled conceptual SVG, not production CAD.
 
 ## 对比表
@@ -16,6 +16,8 @@ Material choice (POM vs glass-filled nylon), moisture/creep, friction, temperatu
 | Torque fuse | Replaceable pin/notch concept | Safe limit below damage threshold, above worst-case operation |
 | Tolerance | Adjustable/sized inserts | Actual variant geometry and manufacturing process capability |
 | Key path | Keep exterior key clear | Exact door/cylinder configuration and operational test |
+Task-specific `code/adapter_load_screen.py` calculates tangential force `F=T/r` and idealized friction-clamp capacity `Tcap=μNr`. Example scenario (not product data): 0.5 N·m at 5 mm requires 100 N tangential force; μ=0.5 and N=150 N yields 0.375 N·m capacity and 0.75 safety factor. The finger/positive-drive concept may not rely on friction alone; measured geometry and material/contact data are absent.
+
 ## 证据边界与缺项
 
 - No measured knob/tailpiece sample library or tolerance distributions.
