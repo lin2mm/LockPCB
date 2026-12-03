@@ -1,2 +1,3 @@
 url,attempted_utc,tool,error,replacement_or_followup
 https://reversetobuild.com/switchbot-lock-pro-teardown-fcc-analysis/,2026-10-16,fetch_page,Failed to fetch page; web search returned indexed snippet only.,FCC exhibit index and internal photo exhibit S2/S3; SwitchBot manual exhibit S4
+https://reversetobuild.com/switchbot-lock-pro-teardown-fcc-analysis/,2026-10-16,fetch_page,"Repeated exact URL and www URL fetch failed; web search returned indexed article excerpt; archive search did not locate an applicable snapshot; manual mirror and FCC exhibits used as partial replacements.",https://manuals.plus/switchbot/lock-pro-smart-digital-door-lock-for-keyless-entry-manual; https://fccid.io/2AKXB-W3500000

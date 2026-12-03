@@ -32,3 +32,17 @@ No denominator-based sample of Reddit/Amazon/Home Assistant complaints was colle
 ## 复现/检查
 
 目录 `code/` 内提供范围受限的 Python smoke test，检查任务的计算/分类约束；它不替代硬件验证。运行：`python3 -m unittest discover -s code -p 'test_*.py'`。
+
+
+## Exploratory manually coded anecdote units (not 100-review sample)
+Coding status: **5 narrative fragments** identified from two indexed public threads; full comment URLs/content and user context are incomplete, so these are low-confidence examples and excluded from prevalence statistics. No evidence that each represents an independent confirmed failure.
+
+|fragment|product/context|coded symptom|candidate trigger|reported remediation/outcome|key-force evidence|confidence/source|
+|---|---|---|---|---|---|---|
+|A1|SwitchBot Lock thread|Repeated jam/overturn, recalibration needed|User speculates cells may read high unloaded but sag under motor load|Recalibrate; later fresh cells reportedly improved for several days|Not stated|Low; user allegation, S14|
+|A2|SwitchBot Lock thread|Unlocking jam despite app battery display high|Possible battery impedance (author hypothesis; not load-tested)|Changed cells; short-term improvement reported|Not stated|Low; S14|
+|A3|SwitchBot Lock thread|Lock sometimes does nothing/position calibration issue|Someone operates with mechanical key is proposed by poster|Recalibrate|Not stated|Low; S14|
+|A4|Nuki Ultra thread|Motor blocked/motor noise and intermittent lock movement|User reports bolt/door mechanics and firmware possibilities, no independent diagnosis|Recalibration/firmware/support replacement discussed|User reports physical key available in one case; no measured force|Low; S15|
+|A5|Nuki Ultra thread|Physical control button reportedly jammed and device unavailable|Reported after repeated use; root cause not established|Support ticket/replacement reported|No key damage measurement|Low; S15|
+
+This is not an acceptable T4 deliverable: 5 narrative units vs **minimum 100 distinct, de-duplicated, model/date-specific reviews**; no double-coder agreement, sampling frame, region/temperature/cell metadata, or source archive. Do not compute percentages or claim these represent product reliability. The minimum-vs-maximum-vs-failure comparison cannot be made from anecdotes because no measurable current, temperature, torque or voltage values accompany the reports.

@@ -1,6 +1,6 @@
 # Universal clamping finger adapter concept
 
-**状态：桌面研究/证据整理完成（本轮）；实物测试和兼容验证未完成。**
+**状态：概念研究；GlobalLockSummary目录几何为第三方待核线索，尚未实测/与标准对照，物理适配未验证，禁止普遍兼容声明。**
 
 ## 给设计师的结论
 

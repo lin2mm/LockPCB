@@ -34,3 +34,15 @@
 ## 复现/检查
 
 目录 `code/` 内提供范围受限的 Python smoke test，检查任务的计算/分类约束；它不替代硬件验证。运行：`python3 -m unittest discover -s code -p 'test_*.py'`。
+
+
+## 本轮 FCC exhibit 目录复核（2026-10-16）
+- **F:** FCC mirror 的 internal-photo 页面将 exhibit 标为 7 页、2024-07-23 可用；external-photo 为 4 页；W3500000 manual 为 3 页 [S6–S8]。原始页面明确列出 PDF 与 SHA-256 等文件元数据。
+- **M:** 本环境只读取到 exhibit 的网页目录/元数据，没有读取 PDF 中逐页图像，因此未识别 PCB、齿轮、马达/电池连接、器件标记或外观尺寸。不能将“FCC 内部照片存在”表述成“已完成实物拆解分析”。
+- **M:** Reverse to Build 原文 URL 读取失败；当前只得到索引片段，4×AA/6V、约20 kgf·cm仍是待核二手说法。用户要求的照片逐张审阅与实际 Lock Pro 传动验证未完成。
+
+
+## Manual text extracted on 2026-10-16
+- **F (manual mirror, medium reliability):** W3500000 mirror states 4 AA dry cells at 1.5 V each, size 120×59×83.9 mm, indoor-only use and operating temperature −10 to 45 °C. Battery warning is triggered below 20% and indicates sound/red light each lock/unlock; manual warns depleted cells can prevent locking/unlocking and advises carrying a physical key [S9]. These are operator/manual claims; do not interpret 20% as cell SOC or the pack as confirmed series wiring without schematic.
+- **I:** The on-door mechanical key path and battery-depletion fallback are explicitly part of user guidance; installation removes/replaces the interior cylinder portion and uses an adaptor matched to the metal rod cross-section [S9]. This supports the importance of the manual access path but is not a measured torque/transmission design.
+- **M:** The user manual contains no measured stall current, torque curve, gear ratio, motor part number or board outline. FCC internal photo contents remain unexamined.

@@ -31,3 +31,9 @@ Mechanical path for a retrofit is conceptually key/tailpiece → interior coupli
 ## 复现/检查
 
 目录 `code/` 内提供范围受限的 Python smoke test，检查任务的计算/分类约束；它不替代硬件验证。运行：`python3 -m unittest discover -s code -p 'test_*.py'`。
+
+
+## Yale Linus L2 2025资料核验
+- **F:** Yale原厂 brochure 列 Linus L2 外廓 52×146×46 mm（excluding knob）、重量662 g、可充电锂离子电池，USB-C；描述内侧旋钮可手动锁/解锁以及兼容 Euro profile friction cylinder，突出至少3 mm [S12]。
+- **I:** 对LockPCB有价值的是“内侧旋钮+外置执行器”交互与明确按锁芯/突出量检查的用户适配路径；不能将brochure尺寸当成PCB包络，也不能推导内部传动、峰值扭矩或钥匙力。
+- **M:** 无精确gearbox剖面、齿轮数/材料、传动比、空程、脱开结构、电机型号/堵转电流或扭矩曲线。整机外廓的唯一名义值没有最小/最大公差或可靠测试条件。

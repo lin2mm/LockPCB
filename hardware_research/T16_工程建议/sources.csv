@@ -1,0 +1,5 @@
+source_id,url,title,source_type,accessed_utc,evidence_or_limit,classification,reliability
+S1,../T14_待验证项/README.md,T14 validation gates,Project test plan,2026-10-16,"Proposed gates only; not completed experiments.",项目建议,Medium
+S2,../T15_示波器验证方案/README.md,T15 oscilloscope plan,Project test plan,2026-10-16,"Measurement plan only; no waveform data yet.",项目建议,Medium
+S3,../T7_驱动方案比较/detailed.md,T7 candidate-driver evidence,Project evidence synthesis,2026-10-16,"Candidate datasheet comparison; ratings do not establish board thermal capability.",项目研究,Medium
+S4,../T11_18500_18650共板电源/detailed.md,T11 cell-variant evidence,Project evidence synthesis,2026-10-16,"Candidate-cell records only; exact project SKU unconfirmed.",项目研究,Medium

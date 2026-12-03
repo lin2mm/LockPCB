@@ -1,6 +1,6 @@
 # Comparison of the Two Enclosure CAD Folders
 
-**Purpose:** distinguish a confirmed PCB/enclosure source package from a possible second product-size series. This is an evidence comparison, not a fit report.
+**Purpose:** compare the two supplied enclosure CAD folders against the user's now-confirmed 18500 and 18650 product series. The mapping between each folder/sample and product series remains unverified. This is an evidence comparison, not a fit report.
 
 ## Folder A — `锁-PCB-外壳设计稿-260729`
 

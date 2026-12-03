@@ -2,7 +2,7 @@
 
 - Date: 2026-10-16
 - Status: provisional default for first CAD iteration; revisable on measurement/data
-- Current V1 design constraints: one 1S 18650 form factor beside the long PCB; motor/gearbox at top; BLE core. The user selected 18650 for the first PCB variant. Factory TXT says 18500 and the STEP cell-like geometry is 18 × 50 mm, so fit to the supplied sample enclosure is not established. Exact SKU and dimensions stay TBD; no manufacturing claim.
+- Current V1 design constraints: one 1S 18650 form factor beside the long PCB; motor/gearbox at top; BLE core. The user selected 18650 for the first PCB variant and later confirmed an 18500 series also exists, with a goal of sharing PCB circuitry. Factory TXT says 18500 and the STEP cell-like geometry is ~18 × 18 × 50 mm, so the CAD/sample-to-series mapping and fit remain unestablished. Exact SKU and dimensions stay TBD; no manufacturing claim.
 
 ## Options compared
 

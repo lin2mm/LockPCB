@@ -4,8 +4,8 @@
 
 - Product: compact indoor retrofit smart lock; installation must not require drilling or new wiring.
 - Mechanical concept: one vertical single-cell lithium battery beside a long PCB; motor, reduction gearing and coupler near the top.
-- Power architecture: the current PCB variant (V1) is directed to use one 1S 18650 form factor. Exact cell MPN, chemistry, protection, contacts and installed envelope remain TBD. Factory functional TXT says 18500 and STEP node `DC-18650-SX` measures about 18 × 18 × 50 mm; treat this as a source/sample size conflict, not as a change to the V1 target.
-- BLE is the primary wireless direction; NFC/keypad/fingerprint and other interfaces remain optional unless explicitly confirmed by the factory package or product owner. A second product series with different dimensions is possible, but its geometry is not yet defined and is not part of V1 placement.
+- Power architecture: the current PCB variant (V1) is directed to use one 1S 18650 form factor. The user has since confirmed that both 18500 and 18650 product series exist and wants PCB reuse where feasible. Exact SKU, chemistry, protection, contacts and installed envelope remain TBD. Factory function TXT says 18500 while STEP node `DC-18650-SX` measures about 18 × 18 × 50 mm; this is a source/sample size conflict, not proof of variant mapping or a change to the V1 target. Do not assume the 18650 voltage lead applies to 18500.
+- BLE is the primary wireless direction; NFC/keypad/fingerprint and other interfaces remain optional unless explicitly confirmed by the factory package or product owner. Shared PCB is a target, not a verified electrical or mechanical compatibility result.
 - Current work is PCB engineering only. No firmware flashing, purchasing, fabrication, or real hardware testing.
 - Unknown dimensions, MPNs, footprints, electrical ratings, and tolerances remain TBD. Do not claim fit, safety, or fabrication readiness.
 

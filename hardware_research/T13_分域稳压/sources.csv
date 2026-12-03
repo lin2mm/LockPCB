@@ -1,0 +1,7 @@
+source_id,url,title,source_type,accessed_utc,evidence_or_limit,classification,reliability
+S1,https://www.ti.com/product/TPS7A02,TI TPS7A02 product page,Manufacturer product page,2026-10-16,"VIN 1.5-6 V, 200 mA, typical IQ 25 nA; values are component specs, not system behavior.",原厂规格,High
+S2,https://www.ti.com/lit/ds/symlink/tps7a02.pdf,TI TPS7A02 datasheet,Manufacturer datasheet,2026-10-16,"3.3 V / 200 mA dropout up to 270 mV; verify exact suffix and operating conditions.",原厂规格,High
+S3,https://www.ti.com/product/TLV755P,TI TLV755P product page,Manufacturer product page,2026-10-16,"VIN 1.45-5.5 V, 500 mA, typical IQ 25 uA.",原厂规格,High
+S4,https://www.ti.com/lit/ds/symlink/tlv755p.pdf,TI TLV755P datasheet,Manufacturer datasheet,2026-10-16,"3.3 V/500 mA dropout maximum 238 mV for stated package conditions; suffix and thermal board matter.",原厂规格,High
+S5,https://www.ti.com/product/TPS62840,TI TPS62840 product page,Manufacturer product page,2026-10-16,"VIN 1.8-6.5 V; up to 750 mA; 60 nA typical no-load switching condition.",原厂规格,High
+S6,https://www.ti.com/lit/ds/symlink/tps62840.pdf,TI TPS62840 datasheet,Manufacturer datasheet,2026-10-16,"Detailed light-load/100%-mode currents and external L/C conditions; do not equate converter IQ with product sleep current.",原厂规格,High

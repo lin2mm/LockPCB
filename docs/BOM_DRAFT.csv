@@ -1,8 +1,8 @@
 refdes,qty,block,candidate_or_description,manufacturer_part_number,footprint,status,notes
-BT1,1,battery,Single 1S 18650 cell target for V1; exact SKU TBD,TBD,TBD,placeholder,Select exact cell and verify chemistry protection terminals installed envelope and contact scheme; current factory CAD/source appears 18500-like
+BT1,1,battery,Single 1S 18650 cell target for V1; exact SKU TBD,TBD,TBD,placeholder,Select exact cell and verify chemistry protection terminals installed envelope and contact scheme; user confirms 18500 series too but CAD mapping and commonality remain unverified
 F1,1,battery protection,Cell/pack overcurrent protection placeholder,TBD,TBD,conditional placeholder,Do not duplicate or omit protection until selected cell/holder and system protection architecture are reviewed
 Q1,1,battery protection,Reverse-polarity protection placeholder,TBD,TBD,conditional placeholder,Topology depends on contact/keying and protected-cell choice; no device selected
-U1,1,BLE MCU,Certified BLE module based on nRF52840 as candidate,TBD,TBD,candidate,Module certification antenna geometry I/O map and supply range TBD
+U1,1,BLE MCU/SoC,OnMicro (昂瑞微) preferred direction; exact OM6621 suffix TBD; certified module remains alternative,TBD,TBD,candidate,Verify exact suffix supply max against cell/regulator; obtain SDK hardware guide certification/antenna layout and confirm pin/IO/current requirements
 U2,1,logic regulator,3.3 V buck-boost converter candidate,TBD,TBD,candidate,Set output current quiescent current input range and transient response after load budget
 U3,1,motor driver,1S brushed DC H-bridge; DRV8213-class candidate,TBD,TBD,candidate,Check motor stall current VM range thermal performance current feedback and control interface
 U4,1,security,ATECC608C-class secure element optional,TBD,TBD,optional candidate,Provisioning and package variant TBD; DNP until approved

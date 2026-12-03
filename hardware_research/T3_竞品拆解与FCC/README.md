@@ -1,6 +1,6 @@
 # Competitor teardown and FCC records
 
-**状态：桌面研究/证据整理完成（本轮）；实物测试和兼容验证未完成。**
+**状态：4个型号/产品线来源条目；完成1篇较早August拆解叙述、1个SwitchBot FCC exhibit目录核验及Yale/Philips手册初查；照片器件分析和实物验证未完成。**
 
 ## 给设计师的结论
 
