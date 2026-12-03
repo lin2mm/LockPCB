@@ -27,4 +27,4 @@
 - 对昂瑞微器件逐个 suffix 核对 datasheet、硬件指南、SDK/蓝牙认证、供货与开发环境；先做功耗/IO/封装/供电差异表，再决定是 SoC、模块还是现有 BLE 模组。
 - 由于此产品目前是 BLE + 电机的小板，建议先比较紧凑型 SoC（如 OM6621F 的实际可用型号）与已认证模块的总面积/外围件/RF 风险，而不是只比较裸芯片面积。
 
-细节见 [`detailed.md`](detailed.md)，来源和访问路径见 [`sources.csv`](sources.csv)。Sciener目录页本轮成功；赛脑PDF仍仅有聚合OCR文本，未完成原PDF逐页图像对照；不得称为“型号-尺寸-芯片逐页确认表”。示意图不是 Sciener 原理图/PCB 图；测试脚本只验证资料包装与模型边界。
+细节见 [`detailed.md`](detailed.md)，来源和访问路径见 [`sources.csv`](sources.csv)。Sciener目录页本轮成功；赛脑PDF仍仅有聚合OCR文本，未完成原PDF逐页图像对照；不得称为“型号-尺寸-芯片逐页确认表”。示意图不是 Sciener 原理图/PCB 图；`code/audit_catalog.py`只核验目录抄录项和不误称芯片，不能替代手册原页人工校验。

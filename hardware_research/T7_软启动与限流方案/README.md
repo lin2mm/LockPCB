@@ -18,7 +18,7 @@ DRV8213 supports integrated current regulation with VREF and analog IPROPI; its 
 | Hard current cutoff | Can bound severe overload | Must avoid nuisance cutoff during start; independent motor cutoff path required |
 ## 证据边界与缺项
 
-- The 0.5 A/1.0 A/50 mΩ values are unvalidated inputs; no motor/cell waveform or thermal data supports adoption.
+- Both the historical 0.5 A/1.0 A/50 mΩ draft and latest 0.8–1.0 A soft / ~3 A hardware / 20 mΩ scenario are unvalidated; no motor/cell waveform or thermal data supports adoption.
 - DRV8213 peak vs RMS/thermal characterization for this exact layout is missing.
 - No EMC, stall duration, repeated-start or cold-start test has been conducted.
 
