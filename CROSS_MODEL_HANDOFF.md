@@ -21,7 +21,7 @@
 
 本轮先 `git fetch origin`，发现本地checkout为 `52bd23f1a57e35f30c84520347ed3915241bab5a`，远端固定分支为 `155056554fc45dc16da084128a361efb416107e3`。先把此前本地状态打包到 `/tmp/lockpcb-pre-align-20261203.tgz` 并stash保护，再仅执行 `git merge --ff-only origin/arena/3b84c22f-lockpcb` 快进对齐至1550565，随后成功恢复stash，工作区在开始本轮编辑时干净。未使用reset或force-push。
 
-本轮编辑开始时HEAD为 `155056554fc45dc16da084128a361efb416107e3`，工作区干净。所有变更仅针对固定分支 `arena/3b84c22f-lockpcb`。本轮已重生成 `hardware_research/DELIVERY_VERBATIM_EXTRACTS.md`，核对126条来源和23条失败链接日期审计记录、T10来源ID唯一性；全部T1–T17代码目录69项单元测试通过，`git diff --check`通过。仓库CI定义为KiCad 8 ERC/DRC与结构/意图检查；当前环境没有`kicad-cli`，故未能本地执行该CI。此次交付以当前固定分支的Git提交及正常推送状态为准；禁止force-push。
+本轮编辑开始时HEAD为 `155056554fc45dc16da084128a361efb416107e3`，工作区干净。所有变更仅针对固定分支 `arena/3b84c22f-lockpcb`。本轮已重生成 `hardware_research/DELIVERY_VERBATIM_EXTRACTS.md`，核对126条来源和23条失败链接日期审计记录、T10来源ID唯一性；全部T1–T17代码目录69项单元测试通过，`git diff --check`通过。仓库CI定义为KiCad 8 ERC/DRC与结构/意图检查；当前环境没有`kicad-cli`，未能本地执行，但推送后GitHub Actions run `47050683276` 已在提交`4826d5e`上成功通过全部步骤。Actions仅提示Node.js 20弃用警告，不影响本次CI通过。此次交付仅在固定分支正常提交/推送；禁止force-push。
 
 ## 3. 产品与项目目标（历轮对话约束汇总）
 
@@ -99,7 +99,7 @@ Overall **0/17 tasks fully closed** to evidence plus validation requirements. De
 3. T7用确切马达波形和所选PCB布局做驱动器SOA/热/重复脉冲验证（当前0组）。
 4. T11确定18500/18650 exact MPN、保护IC阈值/延迟/公差/温度曲线及结构包络，再做两系列的低温、低SOC和共板验证（已批准料号0）。
 5. T12回到Drive PDF原页人工核对型号参数并取得指定板BOM/清晰顶标照片；Sciener→OnMicro确切BOM关系仍为0。
-6. 本轮桌面核对、69项代码测试、日期/ID/CSV审计及`git diff --check`已完成；KiCad 8仓库CI因当前环境无`kicad-cli`未本地执行。仍须在具备KiCad 8的GitHub Actions环境取得ERC/DRC与结构/意图检查结果；本轮仅正常推送固定分支，不作force-push。
+6. 本轮桌面核对、69项代码测试、日期/ID/CSV审计及`git diff --check`已完成；GitHub Actions KiCad 8 ERC/DRC与结构/意图检查在提交`4826d5e`通过（run `47050683276`）。
 
 ## 9. 再次明确的免责声明
 
