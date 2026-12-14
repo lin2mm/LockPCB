@@ -30,7 +30,7 @@ jobs:
           sudo apt-get install --no-install-recommends -y software-properties-common
           sudo add-apt-repository --yes ppa:kicad/kicad-8.0-releases
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y kicad
+          sudo apt-get install --no-install-recommends -y kicad kicad-symbols kicad-footprints
 
       - name: Run project generation, ERC, netlist, DRC and Gerber exports
         run: bash ci/run_ci.sh

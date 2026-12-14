@@ -22,6 +22,11 @@ echo "version_gate_exit_code=${rc}" | tee -a reports/summary.txt
 if [ "$rc" -ne 0 ]; then status=1; fi
 
 run schematic_generate python3 ci/generate_project.py --symbol-dir /usr/share/kicad/symbols
+# Do not run KiCad checks against the committed placeholder schematic if generation failed.
+if ! grep -q '^schematic_generate_exit_code=0$' reports/summary.txt; then
+  echo "overall=FAIL (schematic generation failed; downstream checks were not run)" | tee -a reports/summary.txt
+  exit 1
+fi
 run erc kicad-cli sch erc --exit-code-violations --output reports/erc.rpt pcb/LockPCB.kicad_sch
 run netlist_export kicad-cli sch export netlist --output reports/LockPCB.net pcb/LockPCB.kicad_sch
 if [ -s reports/LockPCB.net ]; then cp reports/LockPCB.net pcb/LockPCB.net; fi
