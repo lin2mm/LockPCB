@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # All passives and footprints are schematic-level candidates pending sourcing.
 COMPONENTS = [
     {"ref":"BT1", "lib":"Device:Battery_Cell", "value":"Molicel INR-18650-P28A 1S 2800mAh (bare cell)", "at":(49.0,106.0), "fp":"", "board":False},
-    {"ref":"M1", "lib":"Device:Motor_DC", "value":"Pololu #1101 100:1 Micro Metal Gearmotor HP 6V", "at":(220.0,78.0), "fp":"", "board":False, "ds":"https://www.pololu.com/product/1101"},
+    {"ref":"M1", "lib":"Motor:Motor_DC", "value":"Pololu #1101 100:1 Micro Metal Gearmotor HP 6V", "at":(220.0,78.0), "fp":"", "board":False, "ds":"https://www.pololu.com/product/1101"},
     {"ref":"U1", "lib":"Driver_Motor:DRV8833PWP", "value":"DRV8833PWPR", "at":(135.0,112.0), "fp":"Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm", "ds":"https://www.ti.com/lit/ds/symlink/drv8833.pdf"},
     {"ref":"F1", "lib":"Device:Polyfuse", "value":"1.5 A hold (candidate)", "at":(55.0,74.0), "fp":"Fuse:Fuse_1206_3216Metric"},
     {"ref":"R1", "lib":"Device:R", "value":"100k", "at":(88.0,55.0), "fp":"Resistor_SMD:R_0603_1608Metric"},
@@ -62,7 +62,7 @@ LIBRARIES = {
     "Device:R": ("Device.kicad_sym", "R"),
     "Device:C": ("Device.kicad_sym", "C"),
     "Device:Battery_Cell": ("Device.kicad_sym", "Battery_Cell"),
-    "Device:Motor_DC": ("Device.kicad_sym", "Motor_DC"),
+    "Motor:Motor_DC": ("Motor.kicad_sym", "Motor_DC"),
     "Connector_Generic:Conn_01x02": ("Connector_Generic.kicad_sym", "Conn_01x02"),
     "Connector_Generic:Conn_01x06": ("Connector_Generic.kicad_sym", "Conn_01x06"),
     "power:PWR_FLAG": ("power.kicad_sym", "PWR_FLAG"),
