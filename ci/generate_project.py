@@ -21,7 +21,6 @@ ROOT = Path(__file__).resolve().parents[1]
 # This is a bench actuator-driver daughterboard, not the complete BLE lock.
 # All passives and footprints are schematic-level candidates pending sourcing.
 COMPONENTS = [
-    {"ref":"BT1", "lib":"Device:Battery_Cell", "value":"Molicel INR-18650-P28A 1S 2800mAh (bare cell)", "at":(49.0,106.0), "fp":"", "board":False},
     {"ref":"M1", "lib":"Motor:Motor_DC", "value":"Pololu #1101 100:1 Micro Metal Gearmotor HP 6V", "at":(220.0,78.0), "fp":"", "board":False, "ds":"https://www.pololu.com/product/1101"},
     {"ref":"U1", "lib":"Driver_Motor:DRV8833PWP", "value":"DRV8833PWPR", "at":(135.0,112.0), "fp":"Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm", "ds":"https://www.ti.com/lit/ds/symlink/drv8833.pdf"},
     {"ref":"F1", "lib":"Device:Polyfuse", "value":"1.5 A hold (candidate)", "at":(55.0,74.0), "fp":"Fuse:Fuse_1206_3216Metric"},
@@ -39,7 +38,6 @@ COMPONENTS = [
 ]
 
 NETS: dict[str, dict[str, str]] = {
-    "BT1": {"1":"CELL_POS", "2":"CELL_NEG"},
     "M1": {"1":"MOTOR_A", "2":"MOTOR_B"},
     "U1": {"1":"NSLEEP", "2":"MOTOR_A", "3":"AISEN", "4":"MOTOR_B", "5":"NC", "6":"GND", "7":"NC", "8":"NFAULT", "9":"GND", "10":"GND", "11":"VCP", "12":"VM_BUS", "13":"GND", "14":"VINT", "15":"AIN2", "16":"AIN1", "17":"GND"},
     "F1": {"1":"VBAT_PROT", "2":"VM_BUS"},
@@ -61,7 +59,6 @@ LIBRARIES = {
     "Device:Polyfuse": ("Device.kicad_sym", "Polyfuse"),
     "Device:R": ("Device.kicad_sym", "R"),
     "Device:C": ("Device.kicad_sym", "C"),
-    "Device:Battery_Cell": ("Device.kicad_sym", "Battery_Cell"),
     "Motor:Motor_DC": ("Motor.kicad_sym", "Motor_DC"),
     "Connector_Generic:Conn_01x02": ("Connector_Generic.kicad_sym", "Conn_01x02"),
     "Connector_Generic:Conn_01x06": ("Connector_Generic.kicad_sym", "Conn_01x06"),
@@ -179,6 +176,42 @@ def load_symbol(lib_root: Path, lib_id: str) -> tuple[str, dict[str, tuple[float
     return root, pins, pin_names
 
 
+def snap_to_schematic_grid(value: float) -> float:
+    """Keep placed symbols and their pin-attached labels on KiCad's 1.27 mm grid."""
+    grid = 1.27
+    return round(value / grid) * grid
+
+
+def set_driver_pin_electrical_types(raw: str) -> str:
+    """Correct library pin electrical types to the DRV8833 datasheet semantics.
+
+    AISEN/BISEN are sense inputs. VINT is an internally regulated output that
+    requires a bypass capacitor, not an input supply pin.
+    """
+    replacements = {"3": ("bidirectional", "input"), "6": ("bidirectional", "input"), "14": ("power_in", "power_out")}
+    spans: list[tuple[int, int, str]] = []
+    seen: set[str] = set()
+    for match in re.finditer(r"\(pin\s", raw):
+        pin_raw = raw_form_at(raw, match.start())
+        form = parse_sexp(pin_raw)
+        number = first(form, "number")
+        if not number or str(number[1]) not in replacements:
+            continue
+        pin_number = str(number[1])
+        old_type, new_type = replacements[pin_number]
+        if len(form) < 2 or form[1] != old_type:
+            raise ValueError(f"unexpected DRV8833 pin {pin_number} electrical type: {form[1] if len(form) > 1 else 'missing'}")
+        changed = re.sub(r"^\(pin\s+" + re.escape(old_type) + r"\b", "(pin " + new_type, pin_raw, count=1)
+        spans.append((match.start(), match.start() + len(pin_raw), changed))
+        seen.add(pin_number)
+    missing = set(replacements) - seen
+    if missing:
+        raise ValueError(f"DRV8833 library symbol missing electrical-type pin(s): {sorted(missing)}")
+    for start, end, replacement in reversed(spans):
+        raw = raw[:start] + replacement + raw[end:]
+    return raw
+
+
 def q(value: str) -> str:
     return json.dumps(value, ensure_ascii=False)
 
@@ -269,8 +302,12 @@ def main() -> int:
         defs: dict[str, str] = {}
         pins_by_lib: dict[str, dict[str, tuple[float,float,float]]] = {}
         names_by_lib: dict[str, dict[str, str]] = {}
+        for comp in COMPONENTS:
+            comp["at"] = tuple(snap_to_schematic_grid(v) for v in comp["at"])
         for lib_id, (filename, _name) in LIBRARIES.items():
             raw, pins, pin_names = load_symbol(args.symbol_dir, lib_id)
+            if lib_id == "Driver_Motor:DRV8833PWP":
+                raw = set_driver_pin_electrical_types(raw)
             defs[lib_id] = raw
             pins_by_lib[lib_id] = pins
             names_by_lib[lib_id] = pin_names
@@ -325,6 +362,7 @@ def main() -> int:
         # Power flags make the externally supplied pack rail and common return explicit to ERC.
         flagpins = pins_by_lib["power:PWR_FLAG"]
         for ref, net, x, y in (("#FLG01", "VM_BUS", 67.0, 74.0), ("#FLG02", "GND", 67.0, 84.0)):
+            x, y = snap_to_schematic_grid(x), snap_to_schematic_grid(y)
             body.append(emit_flag("power:PWR_FLAG", x, y, ref, root_uuid, flagpins))
             pin = next(iter(flagpins.values()))
             body.append(global_label(net, x + pin[0], y - pin[1]))
