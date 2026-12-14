@@ -280,11 +280,12 @@ def main() -> int:
         required_u1 = {str(i) for i in range(1, 18)}
         if not required_u1.issubset(pins_by_lib["Driver_Motor:DRV8833PWP"]):
             raise ValueError("KiCad Driver_Motor:DRV8833PWP symbol must expose PWP pins 1-17 including EP/GND")
-        expected_pwp = {"1":"nSLEEP", "2":"AOUT1", "3":"AISEN", "4":"AOUT2", "5":"BOUT2", "6":"BISEN", "7":"BOUT1", "8":"nFAULT", "9":"BIN1", "10":"BIN2", "11":"VCP", "12":"VM", "13":"GND", "14":"VINT", "15":"AIN2", "16":"AIN1"}
+        expected_pwp = {"1":"SLEEP", "2":"AOUT1", "3":"AISEN", "4":"AOUT2", "5":"BOUT2", "6":"BISEN", "7":"BOUT1", "8":"FAULT", "9":"BIN1", "10":"BIN2", "11":"VCP", "12":"VM", "13":"GND", "14":"VINT", "15":"AIN2", "16":"AIN1"}
         actual_pwp = names_by_lib["Driver_Motor:DRV8833PWP"]
         for pin, expected_name in expected_pwp.items():
-            if actual_pwp.get(pin, "").replace("~", "").upper() != expected_name.upper():
-                raise ValueError(f"PWP symbol pin-map mismatch at pin {pin}: expected {expected_name}, library shows {actual_pwp.get(pin)!r}")
+            normalized_name = re.sub(r"[~{}]", "", actual_pwp.get(pin, "")).upper()
+            if normalized_name != expected_name.upper():
+                raise ValueError(f"PWP symbol pin-map mismatch at pin {pin}: expected {expected_name} (active-low marks ignored), library shows {actual_pwp.get(pin)!r}")
         if "GND" not in actual_pwp.get("17", "").upper():
             raise ValueError(f"PWP exposed pad pin 17 is not grounded in symbol: {actual_pwp.get('17')!r}")
         for comp in COMPONENTS:
