@@ -1,0 +1,2 @@
+Upstream: https://github.com/LeoKemp223/NextBoard
+Installed from upstream HEAD into .agents/skills/hardware-solution.

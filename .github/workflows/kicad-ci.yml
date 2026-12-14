@@ -1,0 +1,89 @@
+name: KiCad validation
+
+on:
+  push:
+    branches:
+      - "arena/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  kicad:
+    name: KiCad 8 ERC / netlist / DRC / Gerbers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      KICAD_EXPECTED_MAJOR: "8"
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install KiCad 8 from the KiCad 8.0 release PPA
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y software-properties-common
+          sudo add-apt-repository --yes ppa:kicad/kicad-8.0-releases
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y kicad
+
+      - name: Run project generation, ERC, netlist, DRC and Gerber exports
+        run: bash ci/run_ci.sh
+
+      - name: Publish diagnostics to the check summary
+        if: always()
+        run: |
+          echo '## KiCad 8 electrical / manufacturing-output review' >> "$GITHUB_STEP_SUMMARY"
+          if [ -f reports/summary.txt ]; then
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            cat reports/summary.txt >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          for f in reports/version-gate.log reports/schematic_generate.log reports/erc.log reports/netlist_export.log reports/netlist_pin_audit.txt reports/pcb_placement_generate.log reports/drc.log reports/pcb_structure.log; do
+            if [ -f "$f" ]; then
+              echo "### $f" >> "$GITHUB_STEP_SUMMARY"
+              echo '```text' >> "$GITHUB_STEP_SUMMARY"
+              tail -n 80 "$f" >> "$GITHUB_STEP_SUMMARY"
+              echo '```' >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+
+      - name: Commit generated KiCad source and exported netlist to this branch
+        if: always() && github.event_name == 'push' && hashFiles('reports/netlist-pin-audit.txt') != ''
+        run: |
+          if ! grep -q '^PASS$' reports/netlist-pin-audit.txt; then
+            echo 'Netlist pin audit did not pass; generated CAD will remain an artifact for diagnosis only.'
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pcb/LockPCB.kicad_sch pcb/LockPCB.kicad_pcb pcb/LockPCB.kicad_pro pcb/LockPCB.net
+          if git diff --cached --quiet; then
+            echo 'Generated KiCad source is unchanged.'
+            exit 0
+          fi
+          git commit -m "Generate KiCad EV0 motor-driver CAD [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Annotate failing command details
+        if: always()
+        run: bash ci/publish_ci_errors.sh
+
+      - name: Upload netlist, reports, CAD and renderings even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lockpcb-kicad-validation-${{ github.run_id }}
+          path: |
+            reports/
+            pcb/LockPCB.kicad_sch
+            pcb/LockPCB.kicad_pcb
+            pcb/LockPCB.kicad_pro
+            pcb/LockPCB.net
+          if-no-files-found: warn
+          retention-days: 30

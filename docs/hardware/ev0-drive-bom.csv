@@ -1,0 +1,18 @@
+RefDes,Qty,Block,Value_or_candidate,MPN,Footprint,Status,Notes
+BT1,1,battery,1S Li-ion 18650 bare cell,Molicel INR-18650-P28A,External / no PCB footprint,candidate selected for design basis,Require external 1S PCM/protection pack; bare cell has no protection; confirm installed envelope and supplier before any purchase
+M1,1,actuator,100:1 Micro Metal Gearmotor HP 6V,Pololu item 1101,External / no PCB footprint,bench candidate,Manufacturer stall figures are extrapolations; 1S operation is under-rated voltage and needs torque/speed/temperature tests
+U1,1,motor driver,Dual H-bridge; bridge A populated,Texas Instruments DRV8833PWPR,Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm,selected EV0 candidate,Only bridge A used; verify current limit, Tj and layout; EP pin 17 to GND
+F1,1,input protection,PTC fuse 1.5 A hold candidate,MPN TBD,Fuse:Fuse_1206_3216Metric,provisional,Confirm trip curve, ambient derating, reset behavior, voltage rating and fault energy
+R1,1,sleep default,100 kOhm,Generic,Resistor_SMD:R_0603_1608Metric,provisional,External pull-down for nSLEEP
+R2,1,AIN1 default,100 kOhm,Generic,Resistor_SMD:R_0603_1608Metric,provisional,External pull-down for AIN1
+R3,1,AISEN current shunt,0.27 Ohm 1 percent 0.5 W,MPN TBD,Resistor_SMD:R_2512_6332Metric,selected value provisional,Separate AISEN net; min/max trip estimate 0.587-0.898 A; verify pulse power and Kelvin routing
+R4,1,AIN2 default,100 kOhm,Generic,Resistor_SMD:R_0603_1608Metric,provisional,External pull-down for AIN2
+R5,1,nFAULT pull-up,10 kOhm,Generic,Resistor_SMD:R_0603_1608Metric,provisional,Pull up only to host VIO_3V3; host rail is external
+C1,1,VM bypass,10 uF 10 V X7R,MPN TBD,Capacitor_SMD:C_0805_2012Metric,provisional,10 uF minimum ceramic per TI; verify DC-bias derating and placement
+C2,1,VINT bypass,2.2 uF 10 V X7R,MPN TBD,Capacitor_SMD:C_0805_2012Metric,provisional,Connect VINT-to-GND close to U1
+C3,1,VCP charge-pump capacitor,10 nF 16 V X7R,MPN TBD,Capacitor_SMD:C_0603_1608Metric,provisional,Connect VCP-to-VM, not to ground
+J1,1,protected battery input,2-pin 2.54 mm header,MPN TBD,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,prototype interface,Feeds VM through F1; confirm mating harness current rating and physical strain relief
+J2,1,motor output,2-pin 2.54 mm header,MPN TBD,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,prototype interface,Motor leads are bidirectionally driven; do not connect either lead to GND
+J3,1,external host control,6-pin 2.54 mm header,MPN TBD,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,prototype interface,3V3 I/O/GND/nSLEEP/AIN1/AIN2/nFAULT; controller not on this daughterboard
+#FLG01,1,ERC power flag,VM_BUS indicator,KiCad virtual symbol,No footprint,virtual,Not a BOM part
+#FLG02,1,ERC power flag,GND indicator,KiCad virtual symbol,No footprint,virtual,Not a BOM part
