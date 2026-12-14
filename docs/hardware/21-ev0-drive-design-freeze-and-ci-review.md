@@ -62,9 +62,15 @@ The active branch now uses the proven KiCad 8.0 release PPA installation flow on
 
 The current PCB generator intentionally does not invent copper routing. Consequently, an unconnected-pad DRC finding is expected until nets are routed; a Gerber from the placement-only board is diagnostic output and is **not usable for fabrication**. A passing library/version/netlist/ERC or structural check cannot substitute for routing, reviewed clearance, mechanical fit, current/thermal analysis, and a second DRC review.
 
-The external historical Actions runs `38880076795` and `38902175365` validated a PRE-CAD placeholder only; their green checks do not count as the present electrical design's ERC/DRC. Current results must come from the newly triggered run on `arena/7b997aa6-lockpcb` and the attached artifact.
+The external historical Actions runs `38880076795` and `38902175365` validated a PRE-CAD placeholder only; their green checks do not count as the present electrical design's ERC/DRC. The current workflow has now been run on `arena/7b997aa6-lockpcb`; the observed outcome is recorded below, not inferred from those earlier runs.
 
-## 5. Known/open decision split
+## 5. KiCad 8 CI run observed on 2026-12-14
+
+The current KiCad 8 Ubuntu 24.04 Actions run is [49252793189](https://github.com/lin2mm/LockPCB/actions/runs/49252793189), source commit `15d2267`. KiCad installed and the project generator advanced to ERC after the library/table setup fixes. `kicad-cli sch erc --exit-code-violations` returned exit code 5 and produced a 5,870-byte `reports/erc.rpt`; therefore the full CI job failed and this schematic is **not ERC-clean**. The exact report is included in the Actions run summary/artifact for review. The runner log/artifact could not be retrieved into this workspace, so no individual ERC messages are asserted here.
+
+The run report also contains later-stage results as an Actions artifact; they have not been locally inspected and are not claimed as DRC/ERC sign-off. No KiCad export or report has been reviewed in the desktop GUI. Do not fabricate from the generated/preliminary CAD.
+
+## 6. Known/open decision split
 
 ### Chosen for the EV0 bench-design baseline
 
