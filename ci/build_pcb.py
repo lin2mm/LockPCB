@@ -100,7 +100,7 @@ def main() -> int:
             fp.SetReference(ref)
             fp.SetValue(value)
             x, y, angle = PLACEMENT[ref]
-            fp.SetPosition(pcbnew.wxPoint(mm(pcbnew, x), mm(pcbnew, y)))
+            fp.SetPosition(pcbnew.VECTOR2I(mm(pcbnew, x), mm(pcbnew, y)))
             fp.SetOrientationDegrees(angle)
             board.Add(fp)
             pads = {str(pad.GetNumber()): pad for pad in fp.Pads()}

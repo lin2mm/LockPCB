@@ -21,7 +21,6 @@ ROOT = Path(__file__).resolve().parents[1]
 # This is a bench actuator-driver daughterboard, not the complete BLE lock.
 # All passives and footprints are schematic-level candidates pending sourcing.
 COMPONENTS = [
-    {"ref":"M1", "lib":"Motor:Motor_DC", "value":"Pololu #1101 100:1 Micro Metal Gearmotor HP 6V", "at":(220.0,78.0), "fp":"", "board":False, "ds":"https://www.pololu.com/product/1101"},
     {"ref":"U1", "lib":"Driver_Motor:DRV8833PWP", "value":"DRV8833PWPR", "at":(135.0,112.0), "fp":"Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm", "ds":"https://www.ti.com/lit/ds/symlink/drv8833.pdf"},
     {"ref":"F1", "lib":"Device:Polyfuse", "value":"1.5 A hold (candidate)", "at":(55.0,74.0), "fp":"Fuse:Fuse_1206_3216Metric"},
     {"ref":"R1", "lib":"Device:R", "value":"100k", "at":(88.0,55.0), "fp":"Resistor_SMD:R_0603_1608Metric"},
@@ -33,12 +32,11 @@ COMPONENTS = [
     {"ref":"C2", "lib":"Device:C", "value":"2.2uF 10V X7R", "at":(167.0,102.0), "fp":"Capacitor_SMD:C_0805_2012Metric"},
     {"ref":"C3", "lib":"Device:C", "value":"10nF 16V X7R", "at":(167.0,122.0), "fp":"Capacitor_SMD:C_0603_1608Metric"},
     {"ref":"J1", "lib":"Connector_Generic:Conn_01x02", "value":"Protected 1S pack input", "at":(43.0,78.0), "fp":"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"},
-    {"ref":"J2", "lib":"Connector_Generic:Conn_01x02", "value":"6V micro gearmotor", "at":(217.0,108.0), "fp":"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"},
+    {"ref":"J2", "lib":"Connector_Generic:Conn_01x02", "value":"External Pololu #1101 6V motor output", "at":(217.0,108.0), "fp":"Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"},
     {"ref":"J3", "lib":"Connector_Generic:Conn_01x06", "value":"Host control (3V3 logic)", "at":(217.0,151.0), "fp":"Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"},
 ]
 
 NETS: dict[str, dict[str, str]] = {
-    "M1": {"1":"MOTOR_A", "2":"MOTOR_B"},
     "U1": {"1":"NSLEEP", "2":"MOTOR_A", "3":"AISEN", "4":"MOTOR_B", "5":"NC", "6":"GND", "7":"NC", "8":"NFAULT", "9":"GND", "10":"GND", "11":"VCP", "12":"VM_BUS", "13":"GND", "14":"VINT", "15":"AIN2", "16":"AIN1", "17":"GND"},
     "F1": {"1":"VBAT_PROT", "2":"VM_BUS"},
     "R1": {"1":"NSLEEP", "2":"GND"},
@@ -59,7 +57,6 @@ LIBRARIES = {
     "Device:Polyfuse": ("Device.kicad_sym", "Polyfuse"),
     "Device:R": ("Device.kicad_sym", "R"),
     "Device:C": ("Device.kicad_sym", "C"),
-    "Motor:Motor_DC": ("Motor.kicad_sym", "Motor_DC"),
     "Connector_Generic:Conn_01x02": ("Connector_Generic.kicad_sym", "Conn_01x02"),
     "Connector_Generic:Conn_01x06": ("Connector_Generic.kicad_sym", "Conn_01x06"),
     "power:PWR_FLAG": ("power.kicad_sym", "PWR_FLAG"),
