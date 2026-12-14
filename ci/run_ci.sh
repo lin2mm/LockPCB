@@ -34,6 +34,7 @@ if [ -s reports/LockPCB.net ]; then cp reports/LockPCB.net pcb/LockPCB.net; fi
 run netlist_pin_audit python3 ci/check_netlist.py reports/LockPCB.net reports/netlist-pin-audit.txt
 run pcb_placement_generate python3 ci/build_pcb.py --netlist reports/LockPCB.net --template ci/templates/LockPCB_outline.kicad_pcb --output pcb/LockPCB.kicad_pcb --footprint-dir /usr/share/kicad/footprints
 run drc kicad-cli pcb drc --exit-code-violations --output reports/drc.rpt pcb/LockPCB.kicad_pcb
+run drc_summary python3 ci/summarize_drc.py reports/drc.rpt
 run pcb_structure python3 ci/check_pcb_structure.py pcb/LockPCB.kicad_pcb reports/pcb-structure.txt
 run schematic_svg kicad-cli sch export svg --output reports/render/schematic pcb/LockPCB.kicad_sch
 run pcb_svg kicad-cli pcb export svg --layers "F.Cu,B.Cu,Edge.Cuts,Dwgs.User,Cmts.User,Eco1.User,Eco2.User,User.1,User.2,User.3,User.4,User.5,User.6,User.7,User.8,User.9" --output reports/render/pcb pcb/LockPCB.kicad_pcb

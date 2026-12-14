@@ -2,6 +2,7 @@
 """Structural check of required KiCad placeholder layers and board geometry."""
 import argparse
 from pathlib import Path
+import re
 import sys
 
 REQUIRED = (
@@ -34,9 +35,10 @@ def main() -> int:
     for layer in ('"F.Cu" signal', '"In1.Cu" signal', '"In2.Cu" signal', '"B.Cu" signal'):
         if layer not in content:
             errors.append(f"Four-layer placeholder stack missing layer {layer}")
-    if '"Edge.Cuts"' not in content or "(gr_line (start 0 0)" not in content:
+    outline_origin = re.search(r"\(gr_line\s+\(start\s+0(?:\.0+)?\s+0(?:\.0+)?\)", content)
+    if '"Edge.Cuts"' not in content or not outline_origin:
         errors.append("Edge.Cuts board outline geometry not found")
-    if '(keepout ' not in content or '"NO_COMPONENT_ZONE_PLACEHOLDER"' not in content:
+    if not re.search(r"\(keepout(?:\s|\))", content) or '"NO_COMPONENT_ZONE_PLACEHOLDER"' not in content:
         errors.append("Native temporary NO_COMPONENT_ZONE keepout not found")
     if "NOT FOR FABRICATION" not in content and "NOT READY FOR FAB" not in content:
         errors.append("Board must carry a not-for-fabrication warning")
