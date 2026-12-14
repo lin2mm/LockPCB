@@ -14,7 +14,7 @@ while IFS= read -r entry; do
       echo "::error title=KiCad ${name}::command exited with code ${value}"
       file="reports/${name}.log"
       [ "$name" = "version_gate" ] && file="reports/version-gate.log"
-      if [ -f "$file" ]; then
+      if [ -f "$file" ] && [ "$name" != "netlist_pin_audit" ]; then
         tail -n 18 "$file" | while IFS= read -r line; do
           line=${line//'%'/'%25'}
           line=${line//$'\r'/'%0D'}
@@ -43,12 +43,15 @@ done
 
 if grep -q '^netlist_pin_audit_exit_code=[1-9]' reports/summary.txt; then
   if [ -s reports/netlist-pin-audit.txt ]; then
-    while IFS= read -r line || [ -n "$line" ]; do
-      line=${line//'%'/'%25'}
-      line=${line//$'\r'/'%0D'}
-      line=${line//$'\n'/'%0A'}
-      echo "::error title=netlist pin audit::${line}"
-    done < reports/netlist-pin-audit.txt
+    details=$(grep '^ERROR:' reports/netlist-pin-audit.txt | awk 'NR == 1 { printf "%s", $0; next } { printf "; %s", $0 }')
+    if [ -n "$details" ]; then
+      details=${details//'%'/'%25'}
+      details=${details//$'\r'/'%0D'}
+      details=${details//$'\n'/'%0A'}
+      echo "::error title=netlist pin audit findings::${details}"
+    else
+      echo '::error title=netlist pin audit::audit failed without a detailed ERROR line; inspect the uploaded report.'
+    fi
   else
     echo '::error title=netlist pin audit::audit report is missing; inspect the uploaded artifact.'
   fi
