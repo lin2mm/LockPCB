@@ -27,7 +27,8 @@ if ! grep -q '^schematic_generate_exit_code=0$' reports/summary.txt; then
   echo "overall=FAIL (schematic generation failed; downstream checks were not run)" | tee -a reports/summary.txt
   exit 1
 fi
-run erc kicad-cli sch erc --exit-code-violations --output reports/erc.rpt pcb/LockPCB.kicad_sch
+run erc kicad-cli sch erc --output reports/erc.rpt pcb/LockPCB.kicad_sch
+run erc_policy python3 ci/check_erc_report.py reports/erc.rpt
 run netlist_export kicad-cli sch export netlist --output reports/LockPCB.net pcb/LockPCB.kicad_sch
 if [ -s reports/LockPCB.net ]; then cp reports/LockPCB.net pcb/LockPCB.net; fi
 run netlist_pin_audit python3 ci/check_netlist.py reports/LockPCB.net reports/netlist-pin-audit.txt

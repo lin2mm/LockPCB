@@ -35,10 +35,6 @@ for pair in "erc:erc.rpt" "drc:drc.rpt"; do
   if grep -q "^${name}_exit_code=[1-9]" reports/summary.txt; then
     if [ -s "reports/${report}" ]; then
       echo "::notice title=${name} report::${report} ($(wc -c < "reports/${report}") bytes)"
-      if [ "$name" = "erc" ]; then
-        encoded=$(base64 -w0 "reports/${report}")
-        echo "::notice title=erc report base64::${encoded}"
-      fi
       # Full ERC/DRC text is included in the Actions job summary and artifact.
     else
       echo "::error title=${name} report::${report} is missing or empty; inspect ${name}.log and the uploaded artifact."
