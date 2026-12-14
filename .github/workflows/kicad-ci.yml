@@ -32,6 +32,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y kicad kicad-symbols kicad-footprints
 
+      - name: Configure KiCad 8 global footprint library table
+        run: |
+          mkdir -p "$HOME/.config/kicad/8.0"
+          test -s /usr/share/kicad/template/fp-lib-table
+          cp /usr/share/kicad/template/fp-lib-table "$HOME/.config/kicad/8.0/fp-lib-table"
+
       - name: Run project generation, ERC, netlist, DRC and Gerber exports
         run: bash ci/run_ci.sh
 
