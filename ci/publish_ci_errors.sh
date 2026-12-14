@@ -41,6 +41,14 @@ for pair in "erc:erc.rpt" "drc:drc.rpt"; do
   fi
 done
 
+if grep -q '^drc_exit_code=[1-9]' reports/summary.txt && [ -s reports/drc_summary.log ]; then
+  drc_summary=$(tr '\n' ';' < reports/drc_summary.log)
+  drc_summary=${drc_summary//'%'/'%25'}
+  drc_summary=${drc_summary//$'\r'/'%0D'}
+  drc_summary=${drc_summary//$'\n'/'%0A'}
+  echo "::notice title=DRC summary::${drc_summary}"
+fi
+
 if grep -q '^netlist_pin_audit_exit_code=[1-9]' reports/summary.txt; then
   if [ -s reports/netlist-pin-audit.txt ]; then
     details=$(grep '^ERROR:' reports/netlist-pin-audit.txt | awk 'NR == 1 { printf "%s", $0; next } { printf "; %s", $0 }')

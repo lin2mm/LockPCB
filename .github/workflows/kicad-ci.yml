@@ -70,7 +70,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pcb/LockPCB.kicad_sch pcb/LockPCB.kicad_pcb pcb/LockPCB.kicad_pro pcb/LockPCB.net
+          git add pcb/LockPCB.kicad_sch pcb/LockPCB.kicad_pro pcb/LockPCB.net
           if git diff --cached --quiet; then
             echo 'Generated KiCad source is unchanged.'
             exit 0
