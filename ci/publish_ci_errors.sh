@@ -32,12 +32,17 @@ done < reports/summary.txt
 for pair in "erc:erc.rpt" "drc:drc.rpt"; do
   name=${pair%%:*}
   report=${pair#*:}
-  if grep -q "^${name}_exit_code=[1-9]" reports/summary.txt && [ -s "reports/${report}" ]; then
-    tail -n 100 "reports/${report}" | while IFS= read -r line; do
-      line=${line//'%'/'%25'}
-      line=${line//$'\r'/'%0D'}
-      line=${line//$'\n'/'%0A'}
-      echo "::error title=${name} report::${line}"
-    done
+  if grep -q "^${name}_exit_code=[1-9]" reports/summary.txt; then
+    if [ -s "reports/${report}" ]; then
+      echo "::notice title=${name} report::${report} ($(wc -c < "reports/${report}") bytes)"
+      tail -n 100 "reports/${report}" | while IFS= read -r line; do
+        line=${line//'%'/'%25'}
+        line=${line//$'\r'/'%0D'}
+        line=${line//$'\n'/'%0A'}
+        echo "::error title=${name} report::${line}"
+      done
+    else
+      echo "::error title=${name} report::${report} is missing or empty; inspect ${name}.log and the uploaded artifact."
+    fi
   fi
 done
