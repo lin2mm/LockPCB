@@ -35,6 +35,10 @@ for pair in "erc:erc.rpt" "drc:drc.rpt"; do
   if grep -q "^${name}_exit_code=[1-9]" reports/summary.txt; then
     if [ -s "reports/${report}" ]; then
       echo "::notice title=${name} report::${report} ($(wc -c < "reports/${report}") bytes)"
+      if [ "$name" = "erc" ]; then
+        encoded=$(base64 -w0 "reports/${report}")
+        echo "::notice title=erc report payload base64::${encoded}"
+      fi
       tail -n 100 "reports/${report}" | while IFS= read -r line || [ -n "$line" ]; do
         line=${line//'%'/'%25'}
         line=${line//$'\r'/'%0D'}
