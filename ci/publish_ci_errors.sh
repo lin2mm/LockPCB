@@ -37,7 +37,11 @@ for pair in "erc:erc.rpt" "drc:drc.rpt"; do
       echo "::notice title=${name} report::${report} ($(wc -c < "reports/${report}") bytes)"
       if [ "$name" = "erc" ]; then
         encoded=$(base64 -w0 "reports/${report}")
-        echo "::notice title=erc report payload base64::${encoded}"
+        for chunk_index in 0 1 2 3; do
+          start=$((chunk_index * 2500))
+          chunk=${encoded:$start:2500}
+          [ -n "$chunk" ] && echo "::notice title=erc report base64 chunk ${chunk_index}::${chunk}"
+        done
       fi
       tail -n 100 "reports/${report}" | while IFS= read -r line || [ -n "$line" ]; do
         line=${line//'%'/'%25'}
