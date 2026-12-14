@@ -13,18 +13,21 @@ from generate_project import parse_sexp, first, children
 
 PLACEMENT = {
     "J1": (7.0, 12.0, 0),
-    "F1": (7.0, 16.0, 90),
+    # Move the series fuse away from the J1 pad/keepout; routing will join VM_BUS.
+    "F1": (3.0, 16.5, 0),
     "C1": (10.4, 20.0, 0),
     "C2": (3.6, 20.5, 0),
     "U1": (7.0, 25.5, 0),
-    "C3": (10.5, 26.0, 0),
+    # Keep the VCP capacitor near U1 while clearing the VM/GND exposed-pad area.
+    "C3": (11.5, 26.0, 0),
     "R3": (10.4, 30.5, 90),
     "R1": (3.0, 32.0, 90),
     "R2": (5.0, 34.0, 90),
     "R4": (9.0, 34.0, 90),
     "R5": (11.0, 32.0, 90),
     "J3": (7.0, 37.0, 0),
-    "J2": (7.0, 46.0, 0),
+    # Separate the motor connector from the parallel host header within the outline.
+    "J2": (11.0, 46.0, 0),
 }
 
 

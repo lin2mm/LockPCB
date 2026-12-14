@@ -42,13 +42,6 @@ for pair in "erc:erc.rpt" "drc:drc.rpt"; do
 done
 
 if grep -q '^drc_exit_code=[1-9]' reports/summary.txt && [ -s reports/drc_summary.log ]; then
-  # Temporary bounded chunks make exact report diagnostics retrievable from CI.
-  encoded_drc=$(base64 -w0 reports/drc.rpt)
-  for chunk_index in 0 1 2 3 4 5 6 7 8 9; do
-    start=$((chunk_index * 2500))
-    chunk=${encoded_drc:$start:2500}
-    [ -n "$chunk" ] && echo "::notice title=DRC report base64 chunk ${chunk_index}::${chunk}"
-  done
   drc_summary=$(tr '\n' ';' < reports/drc_summary.log)
   drc_summary=${drc_summary//'%'/'%25'}
   drc_summary=${drc_summary//$'\r'/'%0D'}
