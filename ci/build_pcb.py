@@ -103,7 +103,13 @@ def main() -> int:
             fp.SetPosition(pcbnew.VECTOR2I(mm(pcbnew, x), mm(pcbnew, y)))
             fp.SetOrientationDegrees(angle)
             board.Add(fp)
-            pads = {str(pad.GetNumber()): pad for pad in fp.Pads()}
+            # Some exposed-pad footprints use unnumbered paste-only apertures;
+            # they are manufacturing mask primitives, not electrical pads.
+            pads = {
+                str(pad.GetNumber()): pad
+                for pad in fp.Pads()
+                if str(pad.GetNumber()).strip()
+            }
             for padnum, pad in pads.items():
                 name_for_pin = pin_net.get((ref, padnum))
                 if name_for_pin is None:
