@@ -14,6 +14,12 @@ def main() -> int:
     args = ap.parse_args()
     errors: list[str] = []
     observed: dict[tuple[str,str], str] = {}
+    expected_nc = {
+        (ref, pin)
+        for ref, pins in NETS.items()
+        for pin, net in pins.items()
+        if net == "NC"
+    }
     try:
         doc = parse_sexp(args.netlist.read_text(encoding="utf-8"))
         export = doc if doc and doc[0] == "export" else None
@@ -30,7 +36,13 @@ def main() -> int:
                 ref = first(node, "ref")
                 pin = first(node, "pin")
                 if ref and pin and not str(ref[1]).startswith("#"):
-                    observed[(str(ref[1]), str(pin[1]))] = str(name[1])
+                    key = (str(ref[1]), str(pin[1]))
+                    net_name = str(name[1])
+                    # KiCad exports explicit no-connect pins as synthetic nets.
+                    # Accept that representation only for manifest-declared NC pins.
+                    if net_name.startswith("unconnected-(") and key in expected_nc:
+                        continue
+                    observed[key] = net_name
     except Exception as exc:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(f"FAIL: cannot parse KiCad netlist: {exc}\n", encoding="utf-8")

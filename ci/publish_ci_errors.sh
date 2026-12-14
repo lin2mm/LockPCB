@@ -26,9 +26,8 @@ while IFS= read -r entry; do
   esac
 done < reports/summary.txt
 
-# KiCad CLI's console output only says "Running ERC/DRC"; publish the actual
-# report text so failures can be diagnosed from the Actions check without
-# downloading an artifact.
+# KiCad CLI's console output only says "Running ERC/DRC"; the job summary
+# includes the complete report and the artifact preserves source reports.
 for pair in "erc:erc.rpt" "drc:drc.rpt"; do
   name=${pair%%:*}
   report=${pair#*:}
