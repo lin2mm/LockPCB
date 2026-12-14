@@ -48,7 +48,7 @@ Source of truth: [`.github/workflows/kicad-ci.yml`](../.github/workflows/kicad-c
 
 ## What this proved, and what it did not
 
-**Tested fact:** This repository's CI successfully installed and used KiCad 8 and its libraries on Ubuntu 24.04. The setup installed, version gate, schematic generation, ERC, netlist audit, and structural validation passed in run [49264952787](https://github.com/lin2mm/LockPCB/actions/runs/49264952787). Its DRC failed with 58 violations, including 27 unconnected items. The installation recipe works; the design is not thereby fabrication-ready.
+**Tested fact:** This repository's CI successfully installed and used KiCad 8 and its libraries on Ubuntu 24.04. The setup installed, version gate, schematic generation, ERC, netlist audit, and structural validation passed in run [49266139879](https://github.com/lin2mm/LockPCB/actions/runs/49266139879). After provisional geometry adjustments, its DRC still failed with 23 violations, including 27 unconnected items. The installation recipe works; the design is not thereby fabrication-ready.
 
 **Not established:** That this workflow is portable to a no-sudo or offline sandbox; that all KiCad package revisions behave identically; GUI availability; manufacturing readiness; or that any other tool in the comparison matrix has been installed here using this specific approach.
 

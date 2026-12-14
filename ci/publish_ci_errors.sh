@@ -42,15 +42,6 @@ for pair in "erc:erc.rpt" "drc:drc.rpt"; do
 done
 
 if grep -q '^drc_exit_code=[1-9]' reports/summary.txt && [ -s reports/drc_summary.log ]; then
-  # Temporary bounded chunks expose the complete report for this repair pass.
-  if [ -s reports/drc.rpt ]; then
-    drc_report=$(base64 -w0 reports/drc.rpt)
-    for chunk_index in 0 1 2 3 4 5; do
-      start=$((chunk_index * 2400))
-      chunk=${drc_report:$start:2400}
-      [ -n "$chunk" ] && echo "::notice title=Temporary DRC chunk ${chunk_index}::${chunk}"
-    done
-  fi
   drc_summary=$(tr '\n' ';' < reports/drc_summary.log)
   drc_summary=${drc_summary//'%'/'%25'}
   drc_summary=${drc_summary//$'\r'/'%0D'}
