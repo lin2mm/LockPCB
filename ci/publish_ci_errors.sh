@@ -42,6 +42,11 @@ for pair in "erc:erc.rpt" "drc:drc.rpt"; do
 done
 
 if grep -q '^drc_exit_code=[1-9]' reports/summary.txt && [ -s reports/drc_summary.log ]; then
+  # Temporary: expose the current detailed report in a retrievable CI annotation.
+  if [ -s reports/drc.rpt ]; then
+    drc_report=$(base64 -w0 reports/drc.rpt)
+    echo "::notice title=Temporary DRC details::${drc_report}"
+  fi
   drc_summary=$(tr '\n' ';' < reports/drc_summary.log)
   drc_summary=${drc_summary//'%'/'%25'}
   drc_summary=${drc_summary//$'\r'/'%0D'}
