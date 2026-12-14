@@ -35,7 +35,7 @@ for pair in "erc:erc.rpt" "drc:drc.rpt"; do
   if grep -q "^${name}_exit_code=[1-9]" reports/summary.txt; then
     if [ -s "reports/${report}" ]; then
       echo "::notice title=${name} report::${report} ($(wc -c < "reports/${report}") bytes)"
-      tail -n 100 "reports/${report}" | while IFS= read -r line; do
+      tail -n 100 "reports/${report}" | while IFS= read -r line || [ -n "$line" ]; do
         line=${line//'%'/'%25'}
         line=${line//$'\r'/'%0D'}
         line=${line//$'\n'/'%0A'}
@@ -46,3 +46,16 @@ for pair in "erc:erc.rpt" "drc:drc.rpt"; do
     fi
   fi
 done
+
+if grep -q '^netlist_pin_audit_exit_code=[1-9]' reports/summary.txt; then
+  if [ -s reports/netlist-pin-audit.txt ]; then
+    while IFS= read -r line || [ -n "$line" ]; do
+      line=${line//'%'/'%25'}
+      line=${line//$'\r'/'%0D'}
+      line=${line//$'\n'/'%0A'}
+      echo "::error title=netlist pin audit::${line}"
+    done < reports/netlist-pin-audit.txt
+  else
+    echo '::error title=netlist pin audit::audit report is missing; inspect the uploaded artifact.'
+  fi
+fi

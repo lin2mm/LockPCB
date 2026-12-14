@@ -50,7 +50,7 @@ jobs:
             cat reports/summary.txt >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           fi
-          for f in reports/version-gate.log reports/schematic_generate.log reports/erc.log reports/erc.rpt reports/netlist_export.log reports/netlist_pin_audit.txt reports/pcb_placement_generate.log reports/drc.log reports/drc.rpt reports/pcb_structure.log; do
+          for f in reports/version-gate.log reports/schematic_generate.log reports/erc.log reports/erc.rpt reports/netlist_export.log reports/netlist-pin-audit.txt reports/pcb_placement_generate.log reports/drc.log reports/drc.rpt reports/pcb_structure.log; do
             if [ -f "$f" ]; then
               echo "### $f" >> "$GITHUB_STEP_SUMMARY"
               echo '```text' >> "$GITHUB_STEP_SUMMARY"
